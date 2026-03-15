@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Pages - EdTech Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1E3A8A;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.125rem;
+            color: #6B7280;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .legal-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .legal-card {
+            background: #FFFFFF;
+            padding: 48px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .legal-card:hover::before {
+            left: 100%;
+        }
+
+        .legal-card:hover {
+            border-color: #3B82F6;
+            box-shadow: 0 20px 25px rgba(59, 130, 246, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .legal-card h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.875rem;
+            font-weight: 600;
+            color: #1E3A8A;
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+
+        .legal-card p {
+            color: #6B7280;
+            margin-bottom: 32px;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .legal-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            color: #FFFFFF;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: auto;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+            transform: translateX(4px);
+            box-shadow: 0 8px 16px rgba(30, 58, 138, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            color: #9CA3AF;
+            font-size: 0.9rem;
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .legal-card {
+                padding: 36px;
+            }
+
+            .legal-card h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.875rem;
+            }
+
+            .legal-card {
+                padding: 24px;
+            }
+
+            .legal-card h2 {
+                font-size: 1.25rem;
+            }
+
+            .legal-links {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Legal Center</h1>
+            <p>Access our Privacy Policy and Terms of Service. We're transparent about how we operate and protect your data.</p>
+        </div>
+
+        <div class="legal-links">
+            <!-- Privacy Policy Card -->
+            <a href="privacy-policy.html" class="legal-card">
+                <div class="icon">🔒</div>
+                <h2>Privacy Policy</h2>
+                <p>
+                    Learn how we collect, use, and protect your personal information on our platform. Your privacy matters to us.
+                </p>
+                <button class="cta-button">Read Policy</button>
+            </a>
+
+            <!-- Terms of Service Card -->
+            <a href="terms-of-service.html" class="legal-card">
+                <div class="icon">📋</div>
+                <h2>Terms of Service</h2>
+                <p>
+                    Understand the terms and conditions governing your use of our platform and its services.
+                </p>
+                <button class="cta-button">Read Terms</button>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 EdTech Platform. All rights reserved. | Last updated: March 2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Add subtle animation on page load
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>

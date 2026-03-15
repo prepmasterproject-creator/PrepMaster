@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ====================================
+   ROOT & VARIABLES
+   ==================================== */
+
+:root {
+    /* Color System */
+    --primary-blue: #1E3A8A;
+    --secondary-blue: #3B82F6;
+    --hover-accent: #2563EB;
+    --bg-light: #F8FAFC;
+    --text-dark: #111827;
+    --text-muted: #6B7280;
+    --border-color: #E5E7EB;
+    --success-color: #10B981;
+    --error-color: #EF4444;
+    --white: #FFFFFF;
+    
+    /* Typography */
+    --font-family: 'Poppins', sans-serif;
+    --font-size-base: 16px;
+    --line-height-base: 1.6;
+    
+    /* Spacing */
+    --section-padding: 70px;
+    --container-max-width: 1200px;
+    --column-gap: 40px;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    
+    /* Shadow */
+    --shadow-soft: 0px 10px 30px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0px 15px 40px rgba(0, 0, 0, 0.12);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ====================================
+   GLOBAL STYLES
+   ==================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--hover-accent);
+}
+
+/* ====================================
+   CONTAINER & LAYOUT
+   ==================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ====================================
+   NAVIGATION BAR
+   ==================================== */
+
+.navbar {
+    background-color: var(--white);
+    box-shadow: var(--shadow-soft);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 0;
+}
+
+.nav-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary-blue);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--secondary-blue);
+}
+
+/* ====================================
+   HEADER SECTION
+   ==================================== */
+
+.header-section {
+    background-color: var(--bg-light);
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.header-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.page-heading {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* ====================================
+   GRADIENT BACKGROUND ELEMENTS
+   ==================================== */
+
+.gradient-element {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.gradient-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--secondary-blue), transparent);
+    top: 20%;
+    right: -200px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.gradient-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--primary-blue), transparent);
+    bottom: 10%;
+    left: -150px;
+    animation: float 10s ease-in-out infinite 1s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(30px);
+    }
+}
+
+/* ====================================
+   CONTACT SECTION
+   ==================================== */
+
+.contact-section {
+    padding: var(--section-padding) 20px;
+    position: relative;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--column-gap);
+    align-items: flex-start;
+}
+
+/* ====================================
+   FORM CARD STYLES
+   ==================================== */
+
+.form-card,
+.info-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+}
+
+.form-card:hover,
+.info-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-5px);
+}
+
+/* ====================================
+   FORM STYLES
+   ==================================== */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.form-input {
+    padding: 12px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    transition: var(--transition-smooth);
+    background-color: var(--white);
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    background-color: rgba(59, 130, 246, 0.01);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-size: 1rem;
+}
+
+.form-input:invalid:not(:placeholder-shown) {
+    border-color: var(--error-color);
+}
+
+.form-input:valid:not(:placeholder-shown) {
+    border-color: var(--success-color);
+}
+
+.error-message {
+    font-size: 0.85rem;
+    color: var(--error-color);
+    display: none;
+    margin-top: -0.3rem;
+}
+
+.error-message.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+/* ====================================
+   BUTTON STYLES
+   ==================================== */
+
+.submit-btn {
+    background-color: var(--secondary-blue);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    height: 45px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.submit-btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.submit-btn:hover {
+    background-color: var(--hover-accent);
+    transform: scale(1.02);
+    box-shadow: 0 5px 20px rgba(37, 99, 235, 0.3);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+.btn-spinner {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ====================================
+   FORM FEEDBACK
+   ==================================== */
+
+.form-feedback {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: none;
+    animation: slideUp 0.4s ease;
+}
+
+.form-feedback.show {
+    display: block;
+}
+
+.form-feedback.success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.form-feedback.error {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+/* ====================================
+   CONTACT INFO CARD
+   ==================================== */
+
+.info-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition-smooth);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-item:hover .info-icon {
+    transform: scale(1.1) rotate(5deg);
+    color: var(--secondary-blue);
+}
+
+.info-icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(59, 130, 246, 0.1);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-blue);
+    font-size: 1.5rem;
+    transition: var(--transition-smooth);
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+}
+
+.info-text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.info-text a {
+    color: var(--secondary-blue);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.info-text a:hover {
+    color: var(--hover-accent);
+    text-decoration: underline;
+}
+
+/* ====================================
+   MAP SECTION
+   ==================================== */
+
+.map-section {
+    padding: var(--section-padding) 20px;
+    background-color: var(--white);
+}
+
+.map-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.map-container {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+}
+
+.map-container:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* ====================================
+   FOOTER
+   ==================================== */
+
+.footer {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-nav {
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.footer-nav a {
+    color: var(--white);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    margin: 0 0.5rem;
+}
+
+.footer-nav a:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.divider {
+    margin: 0 0.75rem;
+    opacity: 0.5;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* ====================================
+   SCROLL ANIMATIONS
+   ==================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up-animation {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.fade-up-animation.in-view {
+    animation: fadeUp 0.8s ease-out forwards;
+}
+
+/* ====================================
+   SECTION TITLES
+   ==================================== */
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+}
+
+/* ====================================
+   RESPONSIVE DESIGN - TABLET
+   ==================================== */
+
+@media (max-width: 1024px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-heading {
+        font-size: 2.5rem;
+    }
+    
+    .nav-menu {
+        gap: 1.5rem;
+    }
+}
+
+/* ====================================
+   RESPONSIVE DESIGN - MOBILE
+   ==================================== */
+
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 50px;
+    }
+    
+    .navbar {
+        padding: 0.75rem 0;
+    }
+    
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-menu {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .page-heading {
+        font-size: 2rem;
+    }
+    
+    .page-subtitle {
+        font-size: 1rem;
+    }
+    
+    .header-section {
+        padding: 60px 20px;
+    }
+    
+    .contact-section {
+        padding: 50px 20px;
+    }
+    
+    .form-card,
+    .info-card {
+        padding: 25px;
+    }
+    
+    .section-title {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .map-container {
+        height: 300px !important;
+    }
+    
+    .map-section {
+        padding: 50px 20px;
+    }
+    
+    .gradient-element {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .gradient-1 {
+        right: -150px;
+    }
+    
+    .gradient-2 {
+        left: -100px;
+    }
+}
+
+/* ====================================
+   RESPONSIVE DESIGN - SMALL MOBILE
+   ==================================== */
+
+@media (max-width: 480px) {
+    .page-heading {
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .page-subtitle {
+        font-size: 0.95rem;
+    }
+    
+    .header-section {
+        padding: 50px 15px;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .form-card,
+    .info-card {
+        padding: 20px;
+    }
+    
+    .info-item {
+        gap: 1rem;
+        padding: 1.25rem 0;
+    }
+    
+    .form-group {
+        gap: 0.4rem;
+    }
+    
+    .submit-btn {
+        height: 40px;
+        font-size: 0.95rem;
+    }
+    
+    .form-input {
+        padding: 10px 12px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    .footer {
+        padding: 30px 15px;
+    }
+    
+    .footer-nav {
+        font-size: 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .divider {
+        display: none;
+    }
+}
+
+/* ====================================
+   ACCESSIBILITY
+   ==================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+    .form-input:focus {
+        outline: 2px solid var(--secondary-blue);
+        outline-offset: 2px;
+    }
+    
+    .submit-btn:focus {
+        outline: 2px solid var(--white);
+        outline-offset: 2px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">PrepMaster</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mock.html">Notes</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header-section fade-up-animation">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="page-heading">Contact Support</h1>
+                <p class="page-subtitle">Have questions or need help? Send us a message and our team will respond as soon as possible.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background Gradient Elements -->
+    <div class="gradient-element gradient-1"></div>
+    <div class="gradient-element gradient-2"></div>
+
+    <!-- Main Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container contact-container">
+            <!-- Left Side - Contact Form -->
+            <div class="contact-form-wrapper fade-up-animation">
+                <div class="form-card">
+                    <h2 class="section-title">Send us a Message</h2>
+                    <form id="contactForm" class="contact-form">
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <input 
+                                type="text" 
+                                id="fullName" 
+                                name="fullName" 
+                                class="form-input" 
+                                placeholder="Enter your full name"
+                                required
+                            >
+                            <span class="error-message" id="fullNameError"></span>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input" 
+                                placeholder="Enter your email"
+                                required
+                            >
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input 
+                                type="text" 
+                                id="subject" 
+                                name="subject" 
+                                class="form-input" 
+                                placeholder="Enter subject"
+                                required
+                            >
+                            <span class="error-message" id="subjectError"></span>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                class="form-input form-textarea" 
+                                placeholder="Write your message here"
+                                rows="6"
+                                required
+                            ></textarea>
+                            <span class="error-message" id="messageError"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="button" class="submit-btn" onclick="submitContactForm()">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-spinner" id="btnSpinner" style="display: none;">
+                                <i class="fas fa-spinner"></i>
+                            </span>
+                        </button>
+
+                        <!-- Feedback Messages -->
+                        <div class="form-feedback" id="formFeedback"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side - Contact Information -->
+            <div class="contact-info-wrapper fade-up-animation">
+                <div class="info-card">
+                    <h2 class="section-title">Support Information</h2>
+                    
+                    <!-- Email Support -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 class="info-label">Email Support</h3>
+                            <p class="info-text">
+                                <a href="mailto:shaikhazeem.official@gmail.com">shaikhazeem.official@gmail.com</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Support -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 class="info-label">WhatsApp Support</h3>
+                            <p class="info-text">
+                                <a href="https://wa.me/message/V3VL3ORNHHUXH1" target="_blank">Chat on WhatsApp</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Response Time -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 class="info-label">Response Time</h3>
+                            <p class="info-text">Usually responds within 24 hours.</p>
+                        </div>
+                    </div>
+
+                    <!-- Platform Info -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 class="info-label">About Us</h3>
+                            <p class="info-text">If you have questions about mock tests, notes, or rank prediction, feel free to contact us.</p>
+                        </div>
+                    </div>
+
+                    <!-- Office Hours -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 class="info-label">Live Support</h3>
+                            <p class="info-text">Available Monday to Friday, 9 AM - 6 PM IST</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section fade-up-animation">
+        <div class="container">
+            <h2 class="section-title map-title">Find Us</h2>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d178.68217447399783!2d76.78340231124227!3d19.277251530255604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sin!4v1773221355288!5m2!1sen!2sin"
+                    width="100%" 
+                    height="350" 
+                    style="border:0; border-radius: 10px;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <nav class="footer-nav">
+                    <a href="index.html">Home</a>
+                    <span class="divider">|</span>
+                    <a href="mock.html">Notes</a>
+                    <span class="divider">|</span>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <p class="footer-text"><p>&copy;  2026 PrepMaster. All rights reserved.</p>
+                <p> Helping students prepare smarter with mock tests, study resources, and exam updates.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EmailJS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <script>
+
+        /* ====================================
+   CONTACT PAGE - JAVASCRIPT
+   ==================================== */
+
+// Wait for DOM to load
+document.addEventListener('DOMContentLoaded', function() {
+    initializeAnimations();
+    initializeForm();
+    initializeScrollAnimations();
+    initializeInteractions();
+});
+
+/* ====================================
+   PAGE LOAD ANIMATIONS
+   ==================================== */
+
+function initializeAnimations() {
+    // Trigger animation on page load
+    const fadeUpElements = document.querySelectorAll('.fade-up-animation');
+    
+    fadeUpElements.forEach((element, index) => {
+        setTimeout(() => {
+            element.classList.add('in-view');
+        }, index * 150); // Stagger animation
+    });
+}
+
+/* ====================================
+   INTERSECTION OBSERVER FOR SCROLL ANIMATIONS
+   ==================================== */
+
+function initializeScrollAnimations() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                // Optional: stop observing once animated
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all fade-up animation elements
+    document.querySelectorAll('.fade-up-animation').forEach(element => {
+        observer.observe(element);
+    });
+}
+
+/* ====================================
+   FORM VALIDATION & SUBMISSION
+   ==================================== */
+
+function initializeForm() {
+    const form = document.getElementById('contactForm');
+    
+    if (!form) return;
+    
+    // Real-time validation
+    const inputs = form.querySelectorAll('.form-input');
+    inputs.forEach(input => {
+        input.addEventListener('blur', () => validateField(input));
+        input.addEventListener('focus', () => clearError(input));
+    });
+}
+
+// Validate individual field
+function validateField(field) {
+    const fieldName = field.getAttribute('name');
+    const errorElement = document.getElementById(`${fieldName}Error`);
+    let isValid = true;
+    let errorMessage = '';
+    
+    // Check if field is empty
+    if (!field.value.trim()) {
+        isValid = false;
+        errorMessage = `${fieldName.charAt(0).toUpperCase() + fieldName.slice(1)} is required.`;
+    }
+    // Email validation
+    else if (fieldName === 'email') {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(field.value)) {
+            isValid = false;
+            errorMessage = 'Please enter a valid email address.';
+        }
+    }
+    // Full name validation
+    else if (fieldName === 'fullName') {
+        if (field.value.trim().length < 3) {
+            isValid = false;
+            errorMessage = 'Full name must be at least 3 characters.';
+        }
+    }
+    // Subject validation
+    else if (fieldName === 'subject') {
+        if (field.value.trim().length < 5) {
+            isValid = false;
+            errorMessage = 'Subject must be at least 5 characters.';
+        }
+    }
+    // Message validation
+    else if (fieldName === 'message') {
+        if (field.value.trim().length < 10) {
+            isValid = false;
+            errorMessage = 'Message must be at least 10 characters.';
+        }
+    }
+    
+    // Display error or clear it
+    if (!isValid) {
+        showError(field, errorElement, errorMessage);
+    } else {
+        clearError(field, errorElement);
+    }
+    
+    return isValid;
+}
+
+function showError(field, errorElement, message) {
+    field.classList.add('invalid');
+    errorElement.textContent = message;
+    errorElement.classList.add('show');
+}
+
+function clearError(field, errorElement = null) {
+    field.classList.remove('invalid');
+    
+    if (!errorElement) {
+        const fieldName = field.getAttribute('name');
+        errorElement = document.getElementById(`${fieldName}Error`);
+    }
+    
+    if (errorElement) {
+        errorElement.textContent = '';
+        errorElement.classList.remove('show');
+    }
+}
+
+// Submit contact form
+function submitContactForm() {
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.querySelector('.submit-btn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnSpinner = submitBtn.querySelector('#btnSpinner');
+    const feedbackDiv = document.getElementById('formFeedback');
+    
+    // Validate all fields
+    const inputs = form.querySelectorAll('.form-input');
+    let isFormValid = true;
+    
+    inputs.forEach(input => {
+        if (!validateField(input)) {
+            isFormValid = false;
+        }
+    });
+    
+    if (!isFormValid) {
+        showFeedback(feedbackDiv, 'Please fix the errors above.', 'error');
+        return;
+    }
+    
+    // Show loading state
+    submitBtn.disabled = true;
+    btnText.style.display = 'none';
+    btnSpinner.style.display = 'inline-block';
+    
+    // Send form submission
+    simulateFormSubmission(form, submitBtn, btnText, btnSpinner, feedbackDiv);
+}
+
+// Send form submission directly to email
+function simulateFormSubmission(form, submitBtn, btnText, btnSpinner, feedbackDiv) {
+    const fullName = document.getElementById('fullName').value;
+    const email = document.getElementById('email').value;
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value;
+    
+    // Prepare data to send
+    const formData = new FormData();
+    formData.append('fullName', fullName);
+    formData.append('email', email);
+    formData.append('subject', subject);
+    formData.append('message', message);
+    
+    // Send to FormSubmit.co endpoint
+    fetch('https://formspree.io/f/xyzjklmn', {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json'
+        },
+        body: formData
+    })
+    .then(response => {
+        if (response.ok) {
+            // Success - email sent
+            showFeedback(
+                feedbackDiv,
+                '✅ Message sent successfully! Check your email (shaikhazeem.official@gmail.com) for the message details.',
+                'success'
+            );
+            form.reset();
+            
+            // Clear validation states
+            form.querySelectorAll('.form-input').forEach(input => {
+                clearError(input);
+            });
+        } else {
+            throw new Error('Form submission failed');
+        }
+        
+        // Reset button
+        submitBtn.disabled = false;
+        btnText.style.display = 'inline';
+        btnSpinner.style.display = 'none';
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        
+        // Fallback: Send via alternative method
+        const mailtoLink = `mailto:shaikhazeem.official@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${fullName}\nEmail: ${email}\n\n${message}`)}`;
+        window.location.href = mailtoLink;
+        
+        showFeedback(
+            feedbackDiv,
+            '📧 Opening your email client to send the message...',
+            'success'
+        );
+        
+        // Reset button
+        submitBtn.disabled = false;
+        btnText.style.display = 'inline';
+        btnSpinner.style.display = 'none';
+    });
+}
+
+// Show feedback message
+function showFeedback(feedbackDiv, message, type) {
+    feedbackDiv.textContent = message;
+    feedbackDiv.className = `form-feedback ${type} show`;
+    feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    
+    // Auto-hide success message after 5 seconds
+    if (type === 'success') {
+        setTimeout(() => {
+            feedbackDiv.classList.remove('show');
+        }, 5000);
+    }
+}
+
+/* ====================================
+   MICRO INTERACTIONS
+   ==================================== */
+
+function initializeInteractions() {
+    // Card hover effects
+    setupCardHoverEffects();
+    
+    // Input focus glow
+    setupInputFocusGlow();
+    
+    // Icon hover animations
+    setupIconHoverAnimations();
+    
+    // Link animations
+    setupLinkAnimations();
+    
+    // Smooth scroll for anchor links
+    setupSmoothScroll();
+}
+
+// Card hover shadow effect
+function setupCardHoverEffects() {
+    const cards = document.querySelectorAll('.form-card, .info-card');
+    
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            // Optional: Add additional visual feedback on enter
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            // Optional: Add additional visual feedback on leave
+        });
+    });
+}
+
+// Input focus glow effect
+function setupInputFocusGlow() {
+    const inputs = document.querySelectorAll('.form-input');
+    
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+    });
+}
+
+// Icon hover animations
+function setupIconHoverAnimations() {
+    const icons = document.querySelectorAll('.info-icon');
+    
+    icons.forEach(icon => {
+        icon.addEventListener('mouseenter', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 10);
+        });
+    });
+}
+
+// Link underline animation
+function setupLinkAnimations() {
+    const links = document.querySelectorAll('.info-text a, .footer-nav a');
+    
+    links.forEach(link => {
+        link.addEventListener('mouseenter', function() {
+            this.style.transition = 'all 0.3s ease';
+        });
+    });
+}
+
+// Smooth scroll for navigation links
+function setupSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href !== '#' && document.querySelector(href)) {
+                e.preventDefault();
+                const targetElement = document.querySelector(href);
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+}
+
+/* ====================================
+   ADVANCED ANIMATIONS - OBSERVER
+   ==================================== */
+
+// Create a more sophisticated animation observer
+document.addEventListener('DOMContentLoaded', function() {
+    setupAdvancedAnimations();
+});
+
+function setupAdvancedAnimations() {
+    // Fade up on scroll with stagger effect
+    const animationElements = document.querySelectorAll(
+        '.form-card, .info-card, .map-section'
+    );
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.animation = 'fadeUp 0.8s ease-out forwards';
+                    entry.target.style.opacity = '0';
+                    entry.target.style.animation = 'fadeUp 0.8s ease-out forwards';
+                }, index * 100);
+                
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    });
+    
+    animationElements.forEach(el => {
+        observer.observe(el);
+    });
+}
+
+/* ====================================
+   PERFORMANCE OPTIMIZATIONS
+   ==================================== */
+
+// Debounce function for scroll events
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Throttle function for resize events
+function throttle(func, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+
+/* ====================================
+   FORM INPUT ENHANCEMENT
+   ==================================== */
+
+// Add input character counter for message field
+document.addEventListener('DOMContentLoaded', function() {
+    const messageInput = document.getElementById('message');
+    
+    if (messageInput) {
+        messageInput.addEventListener('input', function() {
+            // Could add character counter here if desired
+            console.log('Message length:', this.value.length);
+        });
+    }
+});
+
+/* ====================================
+   ACCESSIBILITY ENHANCEMENTS
+   ==================================== */
+
+// Add skip to main content link
+function addSkipLink() {
+    const skipLink = document.createElement('a');
+    skipLink.href = '#contact';
+    skipLink.className = 'skip-link';
+    skipLink.textContent = 'Skip to main content';
+    skipLink.style.cssText = `
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: #1E3A8A;
+        color: white;
+        padding: 8px 16px;
+        z-index: 100;
+    `;
+    
+    skipLink.addEventListener('focus', function() {
+        this.style.top = '0';
+    });
+    
+    skipLink.addEventListener('blur', function() {
+        this.style.top = '-40px';
+    });
+    
+    document.body.insertBefore(skipLink, document.body.firstChild);
+}
+
+addSkipLink();
+
+/* ====================================
+   FORM RESET ANIMATION
+   ==================================== */
+
+// Add animation when form is reset
+function animateFormReset() {
+    const inputs = document.querySelectorAll('.form-input');
+    inputs.forEach(input => {
+        input.style.animation = 'slideDown 0.3s ease';
+    });
+}
+
+/* ====================================
+   KEYBOARD NAVIGATION
+   ==================================== */
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhance keyboard navigation for form submission
+    document.getElementById('contactForm')?.addEventListener('keydown', function(e) {
+        // Submit form on Ctrl+Enter
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            this.dispatchEvent(new Event('submit'));
+        }
+    });
+});
+
+/* ====================================
+   BROWSER API DETECTION
+   ==================================== */
+
+// Check if browser supports features
+function detectBrowserFeatures() {
+    return {
+        hasIntersectionObserver: 'IntersectionObserver' in window,
+        hasWeb: 'WebAnimation' in window || 'requestAnimationFrame' in window,
+        supportsTransitions: 'transition' in document.body.style,
+        supportsFlexbox: 'flex' in document.body.style
+    };
+}
+
+// Optional: Log feature support (useful for debugging)
+console.log('Browser features:', detectBrowserFeatures());
+
+/* ====================================
+   MAINTENANCE & LOGGING
+   ==================================== */
+
+// Basic console logging for debugging (disable in production)
+const DEBUG = false;
+
+function log(message, data = null) {
+    if (DEBUG) {
+        console.log(`[Contact Page] ${message}`, data || '');
+    }
+}
+
+log('Contact page initialized successfully');
+
+    </script>
+</body>
+</html>

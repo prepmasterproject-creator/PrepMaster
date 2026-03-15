@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #111827;
+            background-color: #FFFFFF;
+            line-height: 1.6;
+            font-size: 16px;
+            overflow-x: hidden;
+            animation: pageLoadFade 0.6s ease-out;
+        }
+
+        @keyframes pageLoadFade {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ========================================
+           COLOR SYSTEM VARIABLES
+           ======================================== */
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --background: #F8FAFC;
+            --white: #FFFFFF;
+            --text: #111827;
+            --border: #E5E7EB;
+            --hover-accent: #2563EB;
+            --success: #10B981;
+            --shadow-soft: 0px 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0px 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text);
+        }
+
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        p {
+            font-size: 1rem;
+            color: #6B7280;
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           UTILITY CLASSES
+           ======================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-white {
+            color: white;
+        }
+
+        /* ========================================
+           BUTTONS
+           ======================================== */
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--hover-accent);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-white {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-white:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* ========================================
+           BACKGROUND DECORATIVE ELEMENTS
+           ======================================== */
+        .blob-1 {
+            position: fixed;
+            top: 10%;
+            right: 5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.1), transparent 70%);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: blobFloat 8s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .blob-2 {
+            position: fixed;
+            bottom: 15%;
+            left: 5%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle at 40% 40%, rgba(30, 58, 138, 0.08), transparent 70%);
+            border-radius: 70% 30% 40% 60% / 50% 40% 50% 60%;
+            animation: blobFloat 10s ease-in-out infinite reverse;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes blobFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(20px, -30px) scale(1.05);
+            }
+            50% {
+                transform: translate(-10px, 10px) scale(0.95);
+            }
+            75% {
+                transform: translate(30px, 20px) scale(1.05);
+            }
+        }
+
+        /* ========================================
+           SCROLL REVEAL ANIMATION
+           ======================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-delayed {
+            animation-delay: 0.2s;
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero {
+            background-color: var(--background);
+            padding: 90px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.05), transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #6B7280;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           STATS SECTION
+           ======================================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.35s ease;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary-blue);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin: 10px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .stat-description {
+            font-size: 0.95rem;
+            color: #6B7280;
+        }
+
+        /* ========================================
+           STORY SECTION
+           ======================================== */
+        .story {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            margin-bottom: 25px;
+            color: var(--primary-blue);
+        }
+
+        .story-content p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #4B5563;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--background) 0%, #F0F4F8 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+        }
+
+        .story-image:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========================================
+           VISION SECTION
+           ======================================== */
+        .vision {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .vision-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .vision-content h2 {
+            margin-bottom: 25px;
+            color: var(--primary-blue);
+        }
+
+        .vision-content p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #4B5563;
+        }
+
+        /* ========================================
+           FEATURES SECTION (WHAT MAKES US DIFFERENT)
+           ======================================== */
+        .features {
+            background-color: var(--background);
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-blue);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 20px 50px rgba(59, 130, 246, 0.15);
+            border-color: var(--secondary-blue);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card h4 {
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #6B7280;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========================================
+           STEPS SECTION
+           ======================================== */
+        .steps {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .steps h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-blue);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        .steps-container::after {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-blue) 0%, var(--secondary-blue) 45%, var(--border) 45%, var(--border) 55%, var(--secondary-blue) 55%, var(--secondary-blue) 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--hover-accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1);
+            box-shadow: 0px 15px 40px rgba(59, 130, 246, 0.3);
+        }
+
+        .step h4 {
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .step p {
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+
+        /* ========================================
+           VALUES SECTION
+           ======================================== */
+        .values {
+            background-color: var(--background);
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .values h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-blue);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.35s ease;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary-blue);
+        }
+
+        .value-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .value-card h4 {
+            margin-bottom: 12px;
+            color: var(--primary-blue);
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            color: #6B7280;
+        }
+
+        /* ========================================
+           CTA SECTION
+           ======================================== */
+        .cta {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1), transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05), transparent 50%);
+            z-index: 0;
+        }
+
+        .cta-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.05rem;
+            margin-bottom: 35px;
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: var(--white);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+        nav {
+            background-color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-blue);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 40px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .story-image {
+                height: 300px;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .steps-container::after {
+                content: '';
+                position: absolute;
+                left: 60px;
+                top: 0;
+                bottom: 0;
+                width: 3px;
+                height: auto;
+                background: linear-gradient(180deg, var(--secondary-blue) 0%, var(--secondary-blue) 45%, var(--border) 45%, var(--border) 55%, var(--secondary-blue) 55%, var(--secondary-blue) 100%);
+            }
+
+            .step-number {
+                width: 100px;
+                height: 100px;
+                font-size: 2rem;
+                margin-left: 0;
+            }
+
+            .nav-links {
+                gap: 20px;
+                font-size: 0.85rem;
+            }
+
+            .values-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta,
+            .story,
+            .steps,
+            .vision,
+            .features {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .stat-card,
+            .feature-card,
+            .value-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 0.75rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .step-number {
+                width: 80px;
+                height: 80px;
+                font-size: 1.5rem;
+            }
+
+            .blob-1,
+            .blob-2 {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Decorative Elements -->
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">PrepMaster</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="mock.html">Mock Tests</a></li>
+                
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1 class="text-center">Empowering Students to Prepare Smarter</h1>
+                <p class="hero-subtitle">
+                    PrepMaster is a modern learning platform designed to help students prepare for competitive exams with structured study resources, mock tests, and real exam insights.
+                </p>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card reveal">
+                        <span class="stat-icon">📝</span>
+                        <div class="stat-number">
+                            <span class="counter" data-target="50">0</span><span>+</span>
+                        </div>
+                        <p class="stat-description">Mock Tests Attempted</p>
+                    </div>
+
+                    <div class="stat-card reveal reveal-delayed">
+                        <span class="stat-icon">👥</span>
+                        <div class="stat-number">
+                            <span class="counter" data-target="100">0</span><span>+</span>
+                        </div>
+                        <p class="stat-description">Students Using Platform</p>
+                    </div>
+
+                    <div class="stat-card reveal">
+                        <span class="stat-icon">📚</span>
+                        <div class="stat-number">
+                            <span class="counter" data-target="500">0</span><span>+</span>
+                        </div>
+                        <p class="stat-description">Study Chapters Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story">
+        <div class="container">
+            <div class="story-grid reveal">
+                <div class="story-content">
+                    <h2>Our Mission</h2>
+                    <p>
+                        Our mission is to make exam preparation simple, structured, and accessible for every student.
+Many students struggle to find organized study materials and reliable practice tests while preparing for competitive exams.
+                    </p>
+                    <p>
+                        PrepMaster was created to provide a focused platform where students can practice mock tests, explore structured notes, and stay updated with important exam information — all in one place.
+                    </p>
+                    <p style="margin-top: 20px; font-weight: 500; color: var(--primary-blue);">
+                        Thank You for being part of our journey. We are excited to support you in achieving your academic goals with confidence and success.
+                        <!-- Join thousands of students who are already preparing smarter. -->
+                    </p>
+                </div>
+                <div class="story-image">
+                    <img src="https://media.istockphoto.com/id/143071328/photo/student-working-on-laptop-in-library.jpg?s=612x612&w=0&k=20&c=Eqi-nktzSaeLQS3-ur-Y-yC_r-QfZvax-vJ9kJMydmI=" alt="Study">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Vision Section -->
+    <section class="vision">
+        <div class="container">
+            <div class="vision-content reveal">
+                <h2>Our Vision</h2>
+                <p style="margin-top: 25px;">
+                    We believe that every student deserves access to high-quality preparation tools regardless of their background.
+                    Our vision is to build a platform that helps students learn smarter, practice effectively, and achieve their academic goals with confidence.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (What Makes Us Different) -->
+    <section class="features">
+        <div class="container">
+            <h2 class="reveal">What Makes Us Different</h2>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <span class="feature-icon">📋</span>
+                    <h4>Structured Study Notes</h4>
+                    <p>
+                        Well-organized chapter-wise study notes designed to help students understand concepts faster and revise important topics efficiently before exams.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <span class="feature-icon">✏️</span>
+                    <h4>Real Exam Mock Tests</h4>
+                    <p>
+                        Practice with exam-pattern mock tests that simulate real competitive exam environments and help students build confidence.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <span class="feature-icon">📊</span>
+                    <h4>Performance Insights</h4>
+                    <p>
+                        Detailed performance analysis that helps students identify their strengths and areas for improvement after every practice session.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <span class="feature-icon">🎯</span>
+                    <h4>Rank Prediction Tools</h4>
+                    <p>
+                        Smart prediction tools that estimate your possible exam rank based on practice performance and help you track your progress.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Our Platform Helps Section -->
+    <section class="steps">
+        <div class="container">
+            <h2 class="reveal text-center">How Our Platform Helps Students</h2>
+
+            <div class="steps-container">
+                <div class="step reveal">
+                    <div class="step-number">1</div>
+                    <h4>Study Chapter-wise Notes</h4>
+                    <p>Access structured notes designed to simplify complex topics and make revision faster and more effective.</p>
+                </div>
+
+                <div class="step reveal">
+                    <div class="step-number">2</div>
+                    <h4>Practice Mock Tests Regularly</h4>
+                    <p>Attempt exam-pattern mock tests to improve speed, accuracy, and confidence before the actual exam.</p>
+                </div>
+
+                <div class="step reveal">
+                    <div class="step-number">3</div>
+                    <h4>Track Progress & Predict Rank</h4>
+                    <p>Monitor your performance with detailed insights and estimate your potential exam rank based on practice results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="container">
+            <h2 class="reveal">Our Core Values</h2>
+
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <span class="value-emoji">⚡</span>
+                    <h4>Simplicity</h4>
+                    <p>
+                        We believe in creating a simple and focused learning platform that helps students prepare without confusion or unnecessary distractions.
+                    </p>
+                </div>
+
+                <div class="value-card reveal">
+                    <span class="value-emoji">📈</span>
+                    <h4>Improvement</h4>
+                    <p>
+                        Our platform constantly evolves by improving study resources, practice tests, and learning tools to support better preparation.
+                    </p>
+                </div>
+
+                <div class="value-card reveal">
+                    <span class="value-emoji">🎓</span>
+                    <h4>Accessibility</h4>
+                    <p>
+                        We aim to make quality exam preparation resources accessible to every student regardless of their background.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>Start Your Preparation Today</h2>
+                <p>Join thousands of students who are already achieving their exam goals with PrepEd</p>
+                <a href="mock.html"><button class="btn btn-white">
+                    ✨ Start Free Mock Test
+                </button></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="mock.html">Study Notes</a>
+                    <a href="mock.html">Mock Tests</a>
+                    <a href="mock.html">Rank Predictor</a>
+                    <a href="mock.html">Performance Analytics</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="mock.html">Careers</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="contact.html">Help Center</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="contact.html">Feedback</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+               <p>&copy;  2026 PrepMaster. All rights reserved.</p>
+                <p> Helping students prepare smarter with mock tests, study resources, and exam updates.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ========================================
+        // INTERSECTION OBSERVER FOR SCROLL REVEAL
+        // ========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            observer.observe(element);
+        });
+
+        // ========================================
+        // COUNTER ANIMATION FOR STATS
+        // ========================================
+        const counterElements = document.querySelectorAll('.counter');
+
+        const countUp = (element) => {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000; // 2 seconds
+            const increment = target / (duration / 16); // 60fps
+            let current = 0;
+
+            const interval = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(interval);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        };
+
+        // Start counter when element comes into view
+        counterElements.forEach(element => {
+            const parentCard = element.closest('.stat-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !element.dataset.counted) {
+                        element.dataset.counted = 'true';
+                        countUp(element);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            observer.observe(parentCard);
+        });
+
+        // ========================================
+        // SMOOTH SCROLL FOR NAVIGATION
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ========================================
+        // BUTTON CLICK HANDLER
+        // ========================================
+        document.querySelector('.btn-white').addEventListener('click', function() {
+            // Scroll to tests section or show modal
+            const testsSection = document.getElementById('tests') || document.querySelector('.features');
+            if (testsSection) {
+                testsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // ========================================
+        // PAGE LOAD ANIMATION
+        // ========================================
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+
+        // ========================================
+        // NAVBAR ACTIVE STATE ON SCROLL
+        // ========================================
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            navLinks.forEach(link => {
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target && window.scrollY >= target.offsetTop - 100) {
+                    current = link.getAttribute('href');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+            });
+
+            if (current) {
+                const activeLink = document.querySelector(`.nav-links a[href="${current}"]`);
+                if (activeLink) {
+                    activeLink.style.color = 'var(--secondary-blue)';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

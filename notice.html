@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PreMaster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ======================== BASE RESET ======================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #F3F6FC;
+            color: #1F2937;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ======================== NAVBAR ======================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #0F3B6B 0%, #1E5FA8 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 0;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFFFFF;
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            flex: 1;
+        }
+
+        .navbar-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .navbar-link:hover,
+        .navbar-link.active {
+            color: #FFFFFF;
+            border-bottom-color: #F59E0B;
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .bell-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            color: #FFFFFF;
+        }
+
+        .bell-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #EF4444;
+            color: #FFFFFF;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 2px solid #FFFFFF;
+        }
+
+        .btn-cta {
+            background: #F59E0B;
+            color: #FFFFFF;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            background: #E8951F;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(245, 158, 11, 0.3);
+        }
+
+        /* ======================== TYPOGRAPHY ======================== */
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 1.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+        }
+
+        p {
+            color: #6B7280;
+        }
+
+        /* ======================== CONTAINERS ======================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ======================== PAGE HEADER BANNER ======================== */
+        .page-header {
+            background: linear-gradient(135deg, #0F3B6B 0%, #1E5FA8 100%);
+            color: #FFFFFF;
+            padding: 60px 20px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .page-header h1 {
+            color: #FFFFFF;
+            margin-bottom: 12px;
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.15rem;
+            font-weight: 500;
+            max-width: 600px;
+        }
+
+        .bell-btn:hover {
+            border-color: #3B82F6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+            transform: scale(1.05);
+        }
+
+        .bell-icon {
+            display: inline-block;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #EF4444;
+            color: #FFFFFF;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 2px solid #FFFFFF;
+        }
+
+        /* ======================== SEARCH SECTION ======================== */
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .search-label {
+            display: block;
+            font-weight: 600;
+            color: #0F3B6B;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 24px 18px 56px;
+            border: 2px solid #D1D5DB;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            font-weight: 500;
+            color: #1F2937;
+        }
+
+        .search-input::placeholder {
+            color: #9CA3AF;
+            font-weight: 500;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #0F3B6B;
+            box-shadow: 0 12px 32px rgba(15, 59, 107, 0.18);
+            background-color: #FFFFFF;
+        }
+
+        .search-input:hover:not(:focus) {
+            border-color: #1E5FA8;
+            box-shadow: 0 6px 16px rgba(30, 95, 168, 0.12);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0F3B6B;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* ======================== FILTER BUTTONS ======================== */
+        .filter-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scroll-behavior: smooth;
+        }
+
+        .filter-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .filter-container::-webkit-scrollbar-track {
+            background: #E5E7EB;
+            border-radius: 2px;
+        }
+
+        .filter-container::-webkit-scrollbar-thumb {
+            background: #9CA3AF;
+            border-radius: 2px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: 2px solid #E5E7EB;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: #6B7280;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            min-width: fit-content;
+        }
+
+        .filter-btn:hover {
+            border-color: #3B82F6;
+            color: #3B82F6;
+        }
+
+        .filter-btn.active {
+            background-color: #0F3B6B;
+            color: #FFFFFF;
+            border-color: #0F3B6B;
+            box-shadow: 0 4px 12px rgba(15, 59, 107, 0.2);
+        }
+
+        /* ======================== PINNED NOTICE ======================== */
+        .pinned-notice-container {
+            margin-bottom: 35px;
+        }
+
+        .pinned-notice {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border-left: 5px solid #F59E0B;
+            border-radius: 10px;
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            animation: slideUp 0.6s ease;
+        }
+
+        .pinned-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pinned-content h3 {
+            color: #1E3A8A;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .pinned-content p {
+            color: #7C2D12;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .pinned-meta {
+            font-size: 0.85rem;
+            color: #B45309;
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        /* ======================== NOTICE LIST ======================== */
+        .notices-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0F3B6B;
+            margin-bottom: 30px;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #0F3B6B, #1E5FA8);
+            border-radius: 2px;
+        }
+
+        .notices-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .notice-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 28px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .notice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #0F3B6B, #1E5FA8);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .notice-card::after {
+            display: none;
+        }
+
+        .notice-card:hover {
+            box-shadow: 0 12px 32px rgba(15, 59, 107, 0.15);
+            transform: translateY(-6px);
+            border-color: #1E5FA8;
+            background-color: #F8FAFC;
+        }
+
+        .notice-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .notice-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0F3B6B;
+            margin: 0;
+            flex: 1;
+            line-height: 1.5;
+            letter-spacing: -0.3px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-new {
+            background-color: #DCFCE7;
+            color: #166534;
+        }
+
+        .status-updated {
+            background-color: #FED7AA;
+            color: #92400E;
+        }
+
+        .status-important {
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .notice-category {
+            display: inline-block;
+            background-color: #DBEAFE;
+            color: #0F3B6B;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .notice-description {
+            color: #4B5563;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .notice-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: #9CA3AF;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .notice-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #F0F0F0;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border: 2px solid #3B82F6;
+            background-color: #FFFFFF;
+            color: #3B82F6;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background-color: #3B82F6;
+            color: #FFFFFF;
+            transform: translateX(2px);
+        }
+
+        /* ======================== CITY CENTERS ======================== */
+        .city-section {
+            margin-bottom: 80px;
+            margin-top: 80px;
+        }
+
+        .city-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .city-card {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 20px 28px;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            animation: slideUp 0.6s ease forwards;
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+
+        .city-card:last-child {
+            border-bottom: none;
+        }
+
+        .city-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #0F3B6B, #3B82F6);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .city-card:hover {
+            background-color: #F8FAFC;
+            padding-left: 28px;
+        }
+
+        .city-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .city-name {
+            font-weight: 600;
+            color: #1F2937;
+            font-size: 1.05rem;
+            margin: 0;
+            letter-spacing: 0.3px;
+            font-family: 'Poppins', sans-serif;
+            flex: 1;
+        }
+
+        .city-card:hover .city-name {
+            color: #0F3B6B;
+        }
+
+        .city-icon {
+            font-size: 1.2rem;
+            margin-right: 0;
+            display: none;
+            transition: transform 0.3s ease;
+        }
+
+        /* ======================== FOOTER ======================== */
+        .footer {
+            background: linear-gradient(135deg, #0F3B6B 0%, #1E5FA8 100%);
+            color: #FFFFFF;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: #F59E0B;
+        }
+
+        /* ======================== EMPTY STATE ======================== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            color: #1E3A8A;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #6B7280;
+            font-size: 1rem;
+        }
+
+        /* ======================== ANIMATIONS ======================== */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .notice-card.visible {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        .city-card.visible {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        /* ======================== RESPONSIVE DESIGN ======================== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .bell-btn {
+                align-self: flex-start;
+            }
+
+            .notifications-panel {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+                width: auto;
+            }
+
+            .filter-container {
+                gap: 8px;
+            }
+
+            .search-input {
+                padding: 12px 16px 12px 40px;
+                font-size: 0.95rem;
+            }
+
+            .notice-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .status-badge {
+                align-self: flex-start;
+            }
+
+            .notice-card {
+                padding: 18px;
+            }
+
+            .pinned-notice {
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            .pinned-icon {
+                margin-top: 0;
+            }
+
+            .notice-actions {
+                flex-direction: column;
+            }
+
+            .download-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 40px 16px;
+            }
+
+            .header h1 {
+                font-size: 1.75rem;
+            }
+
+            .header p {
+                font-size: 0.95rem;
+            }
+
+            .search-input {
+                padding: 12px 14px 12px 38px;
+                font-size: 0.9rem;
+            }
+
+            .filter-container {
+                gap: 6px;
+                margin-bottom: 20px;
+            }
+
+            .filter-btn {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+
+            .notice-title {
+                font-size: 1rem;
+            }
+
+            .notice-description {
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+                margin-bottom: 16px;
+            }
+
+            .city-card {
+                padding: 16px 20px;
+            }
+
+            .notice-card {
+                padding: 16px;
+            }
+        }
+
+        /* ======================== SCROLL ANIMATIONS ======================== */
+        .will-animate {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .animated {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        /* ======================== MODAL STYLES ======================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #FFFFFF;
+            border-radius: 15px;
+            padding: 35px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        .modal-header h2 {
+            color: #1E3A8A;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #9CA3AF;
+            transition: color 0.3s ease;
+            padding: 0;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .close-btn:hover {
+            color: #1E3A8A;
+            background-color: #F0F0F0;
+        }
+
+        .centers-list {
+            list-style: none;
+        }
+
+        .center-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #F8FAFC;
+            border-left: 4px solid #3B82F6;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .center-item:hover {
+            background-color: #EFF6FF;
+            transform: translateX(8px);
+            border-left-color: #0F3B6B;
+            box-shadow: 0 4px 12px rgba(15, 59, 107, 0.15);
+        }
+
+        .center-item strong {
+            color: #1E3A8A;
+            display: block;
+            margin-bottom: 4px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .center-item span {
+            color: #6B7280;
+            font-size: 0.9rem;
+        }
+
+        /* ======================== NOTIFICATIONS PANEL ======================== */
+        .notifications-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #FFFFFF;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            max-height: 70vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            animation: slideIn 0.4s ease;
+        }
+
+        .notifications-panel.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notifications-header {
+            padding: 20px;
+            border-bottom: 2px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #F8FAFC;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .notifications-header h3 {
+            color: #1E3A8A;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .close-notifications {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #9CA3AF;
+            transition: color 0.3s ease;
+        }
+
+        .close-notifications:hover {
+            color: #1E3A8A;
+        }
+
+        .notifications-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 16px;
+            border-bottom: 1px solid #E5E7EB;
+            transition: background-color 0.3s ease;
+        }
+
+        .notification-item:hover {
+            background-color: #F8FAFC;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item.unread {
+            background-color: #EFF6FF;
+            border-left: 4px solid #3B82F6;
+            padding-left: 12px;
+        }
+
+        .notification-title {
+            color: #1E3A8A;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notification-type {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .notification-type.important {
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .notification-type.urgent {
+            background-color: #FECACA;
+            color: #7F1D1D;
+        }
+
+        .notification-type.info {
+            background-color: #DCFCE7;
+            color: #166534;
+        }
+
+        .notification-message {
+            color: #4B5563;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .notification-time {
+            font-size: 0.75rem;
+            color: #9CA3AF;
+        }
+
+        .empty-notifications {
+            padding: 40px 20px;
+            text-align: center;
+            color: #9CA3AF;
+        }
+
+        .empty-notifications span {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- PROFESSIONAL NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span>PrepMaster</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="notice.html" class="navbar-link active">Notices</a></li>
+                <li><a href="about.html" class="navbar-link">About</a></li>
+                <li><a href="contact.html" class="navbar-link">Contact</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <button class="bell-btn" id="bellBtn" onclick="toggleNotifications()">
+                    <span>🔔</span>
+                    <span class="notification-badge" id="notificationBadge">3</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PROFESSIONAL PAGE HEADER BANNER -->
+    <header class="page-header">
+        <div class="page-header-content">
+            <h1>Official Notices & Announcements</h1>
+            <p>Important updates and official communications for all candidates</p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="container">
+            <!-- SEARCH -->
+            <section class="search-container">
+                <label class="search-label">Search Notices & Cities</label>
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search by category, keyword, or city name..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="filter-container" role="group" aria-label="Filter notices">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <!-- <button class="filter-btn active" data-filter="all">PCM</button>
+                    <button class="filter-btn active" data-filter="all">PCB</button>
+                    <button class="filter-btn active" data-filter="all">BCA</button> -->
+                </div>
+            </section>
+
+            <!-- PINNED NOTICE -->
+            <section class="pinned-notice-container">
+                <div class="pinned-notice">
+                    <div class="pinned-icon">📌</div>
+                    <div class="pinned-content">
+                        <h3>PCM Exam Date Released</h3>
+                        <p><strong>Important:</strong> Official exam date has been announced. All candidates must review the admit card details.</p>
+                        <div class="pinned-meta">
+                            <span>📅 Date: 25 March 2026</span>
+                            <span>🕐 10:30 AM</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NOTICES LIST -->
+            <section class="notices-section">
+                <h2 class="section-title">All Notices</h2>
+                <div class="notices-grid" id="noticesGrid">
+                    <!-- Notices will be rendered here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- CITY CENTERS SECTION -->
+            <section class="city-section">
+                <h2 class="section-title">Exam City Centers</h2>
+                <div class="city-grid" id="cityGrid">
+                    <!-- Cities will be rendered here by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- CITY CENTERS MODAL -->
+    <div class="modal" id="centersModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>
+                    <span id="modalCityName"></span> - Exam Centers
+                </h2>
+                <button class="close-btn" onclick="closeCentersModal()">✕</button>
+            </div>
+            <ul class="centers-list" id="centersList">
+                <!-- Centers will be rendered here -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS PANEL -->
+    <div class="notifications-panel" id="notificationsPanel">
+        <div class="notifications-header">
+            <h3>⚠️ Important Notifications</h3>
+            <button class="close-notifications" onclick="closeNotifications()">✕</button>
+        </div>
+        <div class="notifications-content" id="notificationsContent">
+            <!-- Notifications will be rendered here -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy;  2026 PrepMaster. All rights reserved.</p>
+                <p> Helping students prepare smarter with mock tests, study resources, and exam updates.</p>
+            <div class="footer-links">
+                <a href="about.html" class="footer-link">About Us</a>
+                <a href="index.html" class="footer-link">Home</a>
+                <a href="contact.html" class="footer-link">Contact</a>
+                <a href="term.html" class="footer-link">Term</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ======================== DATA ========================
+        const noticesData = [
+            {
+                id: 1,
+                title: 'PCM Exam Instructions Released',
+                category: 'PCM',
+                description: 'Official exam instructions for PCM stream candidates. Please read carefully before the exam day. Check the document for important guidelines regarding exam duration, marking scheme, and prohibited items.',
+                date: '24 March 2026',
+                time: '09:15 AM',
+                status: 'NEW',
+                hasPDF: true,
+                pdfName: 'PCM-Instructions.pdf'
+            },
+            {
+                id: 2,
+                title: 'Result Announcement - PCB Final Exam',
+                category: 'PCB',
+                description: 'Final exam results for PCB stream candidates are now available. Log in to your account to view detailed marks and result status. Revaluation requests accepted until 30 March.',
+                date: '23 March 2026',
+                time: '02:45 PM',
+                status: 'NEW',
+                hasPDF: false
+            },
+            {
+                id: 3,
+                title: 'Admit Card Download Open',
+                category: 'PCM',
+                description: 'Admit cards for PCM entrance exam are ready for download. Download your admit card from the portal using your registration ID and password. Print and bring it on exam day.',
+                date: '20 March 2026',
+                time: '10:30 AM',
+                status: 'IMPORTANT',
+                hasPDF: false
+            },
+            {
+                id: 4,
+                title: 'BCA Syllabus Updated',
+                category: 'BCA',
+                description: 'The BCA entrance exam syllabus has been updated. Please review the new topics added for Data Structures and Advanced Algorithms sections. Updated study materials will be available soon.',
+                date: '18 March 2026',
+                time: '03:20 PM',
+                status: 'UPDATED',
+                hasPDF: true,
+                pdfName: 'BCA-Syllabus-2026.pdf'
+            },
+            {
+                id: 5,
+                title: 'Examination Time Table Extended',
+                category: 'PCM',
+                description: 'Due to administrative adjustments, the final examination schedule has been extended by one week. New dates will be communicated via official email. Check your registered email for updates.',
+                date: '16 March 2026',
+                time: '11:00 AM',
+                status: 'UPDATED',
+                hasPDF: false
+            },
+            {
+                id: 6,
+                title: 'PCB Lab Practical Dates Announced',
+                category: 'PCB',
+                description: 'Schedule for PCB practical examinations has been released. Candidates must appear for Biology and Botany practicals on assigned dates. Report 15 minutes before your slot time.',
+                date: '14 March 2026',
+                time: '04:00 PM',
+                status: 'NEW',
+                hasPDF: false
+            },
+            {
+                id: 7,
+                title: 'Application Deadline Extended',
+                category: 'BCA',
+                description: 'The application submission deadline for BCA program has been extended to 30 March 2026. Candidates are encouraged to submit their applications early to avoid last-minute issues. Late fee applies after 28 March.',
+                date: '12 March 2026',
+                time: '09:30 AM',
+                status: 'UPDATED',
+                hasPDF: true,
+                pdfName: 'BCA-Application-Guide.pdf'
+            },
+            {
+                id: 8,
+                title: 'City Wise Exam Centers List',
+                category: 'PCM',
+                description: 'Complete list of exam centers across all cities for PCM entrance exam is now available. Find your assigned center based on your registration details and location preference.',
+                date: '10 March 2026',
+                time: '01:15 PM',
+                status: 'NEW',
+                hasPDF: true,
+                pdfName: 'PCM-Centers-List.pdf'
+            },
+            {
+                id: 9,
+                title: 'Merit List - Preliminary Results',
+                category: 'PCB',
+                description: 'Preliminary merit list based on initial assessment has been published. Final merit list will be declared after evaluation is complete. Objections, if any, must be filed within 5 days.',
+                date: '08 March 2026',
+                time: '06:45 PM',
+                status: 'IMPORTANT',
+                hasPDF: false
+            },
+            {
+                id: 10,
+                title: 'COVID Protocol Update',
+                category: 'BCA',
+                description: 'Updated health and safety protocol for examination centers. Masks are optional. Sanitization will be available at all centers. Please carry your own hand sanitizer if required.',
+                date: '05 March 2026',
+                time: '10:00 AM',
+                status: 'UPDATED',
+                hasPDF: false
+            }
+        ];
+
+        const citiesData = [
+            { 
+                name: 'AHILYANAGAR', 
+                icon: '🏛️',
+                centers: [
+                    'Delhi Public School, New Delhi',
+                    'St. Stephens College, Delhi',
+                    'Hindu College, Delhi',
+                    'Ramakrishna Mission, New Delhi',
+                    'Indraprastha Institute of Technology'
+                ]
+            },
+            { 
+                name: 'AHMEDNAGAR', 
+                icon: '🌊',
+                centers: [
+                    'IIT Bombay, Mumbai',
+                    'Mumbai University, Mumbai',
+                    'St. Xaviers College, Mumbai',
+                    'Jai Hind College, Mumbai',
+                    'Cathedral School, Mumbai'
+                ]
+            },
+            { 
+                name: 'AHMEDNAGAR', 
+                icon: '🏙️',
+                centers: [
+                    'Pune University, Pune',
+                    'Fergusson College, Pune',
+                    'Symbiosis Pune, Pune',
+                    'MIT World Peace University, Pune',
+                    'Balbharati College, Pune'
+                ]
+            },
+            { 
+                name: 'AMRAVATI', 
+                icon: '🏰',
+                centers: [
+                    'Rajasthan University, Jaipur',
+                    'Manipal University, Jaipur',
+                    'Chaudhary Brahm Prakash College, Jaipur',
+                    'Maharaja College, Jaipur',
+                    'Sri Aurobindo College, Jaipur'
+                ]
+            },
+            { 
+                name: 'BEED', 
+                icon: '🕌',
+                centers: [
+                    'Lucknow University, Lucknow',
+                    'La Martiniere Lucknow',
+                    'Integral University, Lucknow',
+                    'Babu Banarsi Das National Institute, Lucknow',
+                    'St. Marys Convent School, Lucknow'
+                ]
+            },
+            { 
+                name: 'BHANDARA', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+            { 
+                name: 'BULDHANA', 
+                icon: '🌆',
+                centers: [
+                    'University of Indore, Indore',
+                    'Devi Ahilya Vishwavidyalaya, Indore',
+                    'Holkar Science College, Indore',
+                    'Prestige Academy, Indore',
+                    'Bombay International School, Indore'
+                ]
+            },
+              { 
+                name: 'CHANDRAPUR', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'CHHATRAPATI SAMBHAJINAGAR', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'DHARASHIV', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'DHULE', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'GADCHIROLI', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'GONDIA', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'HINGOLI', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'JALGAON', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'JALNA', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+              { 
+                name: 'KOLHAPUR', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'LATUR', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'MUMBAI CITY', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'MUMBAI SUBURBAN', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'NAGPUR', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'NANDED', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'NANDURBAR', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'NASHIK', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'PALGHAR', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'PARBHANI', 
+                icon: '🌳',
+                centers: [
+                    'Government Polytechnic, Jintur, Parbhani',
+                    'DNYANSADHANA COLLEGE OF PHARMACY, Parbhani',
+                    'DNYANOPASAK SHIKSHAN MANDAL`S COLLEGE OF ARTS, COMMERCE & SCIENCE, Parbhani',
+                    
+                ]
+            },
+                { 
+                name: 'PUNE', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'RAIGAD', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                { 
+                name: 'RATNAGIRI', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'SANGALI', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'SANGLI', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'SATARA', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'SINDHUDURG', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'SOLAPUR', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'THANE', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'WARDHA', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'WASHIM', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+                 { 
+                name: 'YAVATMAL', 
+                icon: '🌳',
+                centers: [
+                    'Barkatullah University, Bhopal',
+                    'Safia College, Bhopal',
+                    'Govt. Science College, Bhopal',
+                    'Lakhanpal National College, Bhopal',
+                    'St. Pauls School, Bhopal'
+                ]
+            },
+        ];
+
+        // ======================== NOTIFICATIONS DATA ========================
+        const notificationsData = [
+            {
+                id: 1,
+                type: 'URGENT',
+                title: 'PCM Exam Postponed',
+                message: 'The final PCM examination scheduled for 25 March has been postponed. New date will be announced soon.',
+                time: '2 hours ago',
+                unread: true
+            },
+            {
+                id: 2,
+                type: 'IMPORTANT',
+                title: 'Admit Card Download Ends Today',
+                message: 'Last day to download your admit card. Download now from your dashboard. No extensions will be provided.',
+                time: '1 day ago',
+                unread: true
+            },
+            {
+                id: 3,
+                type: 'IMPORTANT',
+                title: 'PCB Practical Exam Guidelines',
+                message: 'New guidelines for PCB practical exams released. All candidates must carry valid ID and follow new COVID protocols.',
+                time: '3 days ago',
+                unread: true
+            },
+            {
+                id: 4,
+                type: 'INFO',
+                title: 'Application Status Updated',
+                message: 'Your application for BCA program has been moved to the merit list. Check your dashboard for more details.',
+                time: '1 week ago',
+                unread: false
+            }
+        ];
+
+        // ======================== STATE ========================
+        let filteredNotices = [...noticesData];
+        let currentSearch = '';
+        let searchResults = { notices: [], cities: [] };
+
+        // ======================== DOM REFERENCES ========================
+        const searchInput = document.getElementById('searchInput');
+        const noticesGrid = document.getElementById('noticesGrid');
+        const cityGrid = document.getElementById('cityGrid');
+
+        // ======================== INITIALIZATION ========================
+        function init() {
+            setupEventListeners();
+            renderNotices();
+            renderCities(citiesData);
+            setupScrollAnimations();
+        }
+
+        // ======================== EVENT LISTENERS ========================
+        function setupEventListeners() {
+            // Search functionality
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    currentSearch = e.target.value.toLowerCase();
+                    filterNotices();
+                });
+            }
+
+            // All button click - clear search
+            const allBtn = document.querySelector('[data-filter="all"]');
+            if (allBtn) {
+                allBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    currentSearch = '';
+                    filterNotices();
+                });
+            }
+        }
+
+        // ======================== FILTERING LOGIC ========================
+        function filterNotices() {
+            filteredNotices = noticesData.filter(notice => {
+                // Search filter - searches title, category, and description
+                return !currentSearch || 
+                    notice.title.toLowerCase().includes(currentSearch) ||
+                    notice.category.toLowerCase().includes(currentSearch) ||
+                    notice.description.toLowerCase().includes(currentSearch);
+            });
+
+            // Also filter cities for search
+            let filteredCities = citiesData;
+            if (currentSearch) {
+                filteredCities = citiesData.filter(city => 
+                    city.name.toLowerCase().includes(currentSearch)
+                );
+            }
+
+            searchResults = {
+                notices: filteredNotices,
+                cities: filteredCities
+            };
+
+            renderNotices();
+            renderCities(filteredCities);
+        }
+
+        // ======================== RENDER NOTICES ========================
+        function renderNotices() {
+            // Sort by date (latest first)
+            const sortedNotices = [...filteredNotices].sort((a, b) => {
+                const dateA = new Date(`${a.date} ${a.time}`);
+                const dateB = new Date(`${b.date} ${b.time}`);
+                return dateB - dateA;
+            });
+
+            if (sortedNotices.length === 0) {
+                noticesGrid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-icon">📋</div>
+                        <h3>No notices found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            noticesGrid.innerHTML = sortedNotices.map((notice, index) => `
+                <div class="notice-card" data-notice-id="${notice.id}">
+                    <div class="notice-header">
+                        <div style="flex: 1;">
+                            <span class="notice-category">${notice.category}</span>
+                            <h3 class="notice-title">${notice.title}</h3>
+                        </div>
+                        <span class="status-badge status-${notice.status.toLowerCase()}">
+                            ${notice.status}
+                        </span>
+                    </div>
+
+                    <p class="notice-description">${notice.description}</p>
+
+                    <div class="notice-meta">
+                        <span class="meta-item">
+                            <span>📅</span> ${notice.date}
+                        </span>
+                        <span class="meta-item">
+                            <span>🕐</span> ${notice.time}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Trigger animations for newly rendered cards
+            setTimeout(() => {
+                document.querySelectorAll('.notice-card').forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('visible');
+                    }, index * 50);
+                });
+            }, 0);
+        }
+
+        // ======================== RENDER CITIES ========================
+        function renderCities(cities = citiesData) {
+            cityGrid.innerHTML = cities.map(city => `
+                <div class="city-card" onclick="openCentersModal('${city.name}')">
+                    <div class="city-name">${city.name}</div>
+                    <span style="color: #9CA3AF; font-size: 1.2rem;">→</span>
+                </div>
+            `).join('');
+
+            // Trigger animations for city cards
+            setTimeout(() => {
+                document.querySelectorAll('.city-card').forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('visible');
+                    }, index * 50);
+                });
+            }, 0);
+        }
+
+        // ======================== PDF DOWNLOAD ========================
+        function downloadPDF(filename) {
+            // Simulate PDF download
+            alert(`📥 Downloading: ${filename}\n\nIn a real application, this would trigger a file download.`);
+            // In production, you would have:
+            // const link = document.createElement('a');
+            // link.href = `/pdfs/${filename}`;
+            // link.download = filename;
+            // document.body.appendChild(link);
+            // link.click();
+            // document.body.removeChild(link);
+        }
+
+        // ======================== CITY CENTERS MODAL ========================
+        function openCentersModal(cityName) {
+            const city = citiesData.find(c => c.name === cityName);
+            
+            if (!city) return;
+
+            const modal = document.getElementById('centersModal');
+            const centersListEl = document.getElementById('centersList');
+            
+            document.getElementById('modalCityName').textContent = cityName;
+
+            centersListEl.innerHTML = city.centers.map((center, index) => `
+                <li class="center-item" onclick="openGoogleMaps('${center}')" style="animation-delay: ${index * 0.05}s;">
+                    <strong>${index + 1}. ${center}</strong>
+                    <span style="display: block; margin-top: 6px; color: #0F3B6B; font-weight: 600; font-size: 0.85rem;">📍 Click to view location</span>
+                </li>
+            `).join('');
+
+            modal.classList.add('active');
+        }
+
+        function closeCentersModal() {
+            const modal = document.getElementById('centersModal');
+            modal.classList.remove('active');
+        }
+
+        // ======================== OPEN GOOGLE MAPS LOCATION ========================
+        function openGoogleMaps(centerName) {
+            // Remove any special characters and prepare the search term
+            const searchTerm = encodeURIComponent(centerName);
+            // Open Google Maps with the center location
+            window.open(`https://www.google.com/maps/search/${searchTerm}`, '_blank');
+        }
+
+        // ======================== NOTIFICATIONS FUNCTIONS ========================
+        function toggleNotifications() {
+            const panel = document.getElementById('notificationsPanel');
+            panel.classList.toggle('active');
+            
+            if (panel.classList.contains('active')) {
+                renderNotifications();
+            }
+        }
+
+        function closeNotifications() {
+            const panel = document.getElementById('notificationsPanel');
+            panel.classList.remove('active');
+        }
+
+        function renderNotifications() {
+            const content = document.getElementById('notificationsContent');
+            
+            if (notificationsData.length === 0) {
+                content.innerHTML = `
+                    <div class="empty-notifications">
+                        <div><span>✓</span></div>
+                        <p>No important notifications</p>
+                    </div>
+                `;
+                return;
+            }
+
+            content.innerHTML = notificationsData.map(notification => `
+                <div class="notification-item ${notification.unread ? 'unread' : ''}">
+                    <div class="notification-title">
+                        <span class="notification-type ${notification.type.toLowerCase()}">${notification.type}</span>
+                    </div>
+                    <div style="color: #1E3A8A; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem;">
+                        ${notification.title}
+                    </div>
+                    <p class="notification-message">${notification.message}</p>
+                    <div class="notification-time">🕐 ${notification.time}</div>
+                </div>
+            `).join('');
+        }
+
+        // ======================== SCROLL ANIMATIONS ========================
+        function setupScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe sections for animation on scroll
+            document.querySelectorAll('.section-title, .notice-card, .city-card').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // ======================== START APPLICATION ========================
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            
+            // Close modal when clicking outside
+            const modal = document.getElementById('centersModal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeCentersModal();
+                    }
+                });
+            }
+
+            // Close notifications panel when clicking outside
+            const notificationsPanel = document.getElementById('notificationsPanel');
+            document.addEventListener('click', (e) => {
+                if (notificationsPanel && 
+                    !notificationsPanel.contains(e.target) && 
+                    !document.getElementById('bellBtn').contains(e.target)) {
+                    closeNotifications();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

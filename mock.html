@@ -1,0 +1,5372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepMaster</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+    /* ===========================================
+    ROOT VARIABLES & GLOBAL STYLES
+    ============================================ */
+
+:root {
+    /* Colors */
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #818cf8;
+    --secondary: #8b5cf6;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --error: #dc2626;
+    
+    /* Grays */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    
+    /* Transitions */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    background-color: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.6;
+}
+
+/* ============================================
+   CONTAINER LAYOUT
+   ============================================ */
+
+.container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    background-color: var(--gray-50);
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+
+.sidebar {
+    background: white;
+    border-right: 1px solid var(--gray-200);
+    padding: var(--spacing-xl);
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-shadow: var(--shadow-sm);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar-header {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    color: var(--primary-dark);
+    transform: translateX(2px);
+}
+
+.logo i {
+    font-size: 1.75rem;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: var(--gray-600);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-item:hover {
+    background-color: var(--gray-50);
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.nav-item i {
+    font-size: 1.25rem;
+    width: 1.5rem;
+    text-align: center;
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--gray-50);
+    overflow-x: hidden;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+
+.navbar {
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    padding: var(--spacing-md) var(--spacing-xl);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-xl);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+    min-height: 70px;
+    position: relative;
+}
+
+.navbar-left {
+    flex: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-title {
+    padding: 0;
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+.navbar-subtitle {
+    padding: 0;
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin-top: 2px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    position: absolute;
+    right: var(--spacing-xl);
+}
+
+.icon-btn {
+    background: white;
+    border: 1px solid var(--gray-200);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--gray-600);
+    transition: var(--transition);
+    position: relative;
+}
+
+.icon-btn:hover {
+    background-color: var(--gray-100);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: scale(1.05);
+}
+
+.user-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition);
+    position: relative;
+}
+
+.user-avatar:hover {
+    transform: scale(1.05);
+}
+
+.user-avatar img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.user-avatar img:hover {
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+/* User Dropdown */
+.user-dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    min-width: 200px;
+    margin-top: var(--spacing-md);
+    box-shadow: var(--shadow-lg);
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+    animation: slideDown 0.2s ease-out;
+}
+
+.user-dropdown:hover .dropdown-menu,
+.user-dropdown.active .dropdown-menu {
+    display: flex;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: var(--gray-700);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    transition: var(--transition);
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    width: 100%;
+    text-align: left;
+}
+
+.dropdown-item:hover {
+    background-color: var(--gray-50);
+    color: var(--primary);
+    padding-left: calc(var(--spacing-lg) + 4px);
+}
+
+.dropdown-item.danger:hover {
+    color: var(--danger);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--gray-200);
+    margin: var(--spacing-sm) 0;
+}
+
+/* ============================================
+   PAGE CONTAINER & PAGES
+   ============================================ */
+
+.page-container {
+    flex: 1;
+    padding: var(--spacing-2xl);
+    overflow-y: auto;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-header {
+    display: none;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-sm);
+}
+
+.page-header p {
+    color: var(--gray-500);
+    font-size: 1.05rem;
+}
+
+/* ============================================
+   STAT CARDS
+   ============================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.stat-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    border: 1px solid var(--gray-200);
+    display: flex;
+    gap: var(--spacing-lg);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-light);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.accuracy {
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    color: white;
+}
+
+.stat-icon.tests {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+}
+
+.stat-icon.rank {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: white;
+}
+
+.stat-icon.progress {
+    background: linear-gradient(135deg, #ec4899, #f472b6);
+    color: white;
+}
+
+.stat-content h3 {
+    font-size: 0.95rem;
+    color: var(--gray-500);
+    font-weight: 500;
+    margin-bottom: var(--spacing-sm);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    display: block;
+    margin-bottom: var(--spacing-sm);
+}
+
+.stat-change {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--warning);
+}
+
+.stat-change.positive {
+    color: var(--success);
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+
+.card {
+    background: white;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.card-header {
+    padding: var(--spacing-xl);
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    font-size: 1.25rem;
+    color: var(--gray-900);
+    font-weight: 600;
+}
+
+.card-body {
+    padding: var(--spacing-xl);
+}
+
+.view-all {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.view-all:hover {
+    color: var(--primary-dark);
+    transform: translateX(4px);
+}
+
+/* ============================================
+   CHARTS ROW
+   ============================================ */
+
+.charts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.dashboard-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* ============================================
+   TIME FILTER
+   ============================================ */
+
+.time-filter {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.filter-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--gray-100);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--gray-600);
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+.progress-item {
+    margin-bottom: var(--spacing-lg);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--gray-700);
+}
+
+.progress-percent {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* ============================================
+   TEST ITEM
+   ============================================ */
+
+.test-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--gray-100);
+    transition: var(--transition);
+}
+
+.test-item:last-child {
+    border-bottom: none;
+}
+
+.test-item:hover {
+    background-color: var(--gray-50);
+}
+
+.test-info h4 {
+    color: var(--gray-900);
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+}
+
+.test-meta {
+    color: var(--gray-500);
+    font-size: 0.9rem;
+}
+
+.test-score {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.score {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--gray-900);
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem var(--spacing-md);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge.success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.badge.warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+.badge.info {
+    background-color: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+}
+
+.difficulty-badge {
+    display: inline-block;
+    padding: 0.35rem var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.difficulty-badge.easy {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+}
+
+.difficulty-badge.medium {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--warning);
+}
+
+.difficulty-badge.hard {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--danger);
+}
+
+/* ============================================
+   MOCK TESTS PAGE
+   ============================================ */
+
+.filters-bar {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.filter-group label {
+    color: var(--gray-700);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.filter-group select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background-color: white;
+    color: var(--gray-900);
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.filter-group select:hover,
+.filter-group select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.tests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.test-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+}
+
+.test-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary);
+}
+
+.test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: var(--spacing-lg);
+}
+
+.test-header h3 {
+    color: var(--gray-900);
+    font-weight: 600;
+    font-size: 1.1rem;
+    flex: 1;
+}
+
+.test-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    color: var(--gray-600);
+    font-size: 0.95rem;
+}
+
+.test-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.test-description {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-lg);
+    flex: 1;
+    line-height: 1.5;
+}
+
+.test-progress {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.attempts {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    box-shadow: var(--shadow-md);
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    opacity: 0.95;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: var(--gray-200);
+    color: var(--gray-900);
+}
+
+.btn-secondary:hover {
+    background-color: var(--gray-300);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: var(--error);
+    transform: translateY(-2px);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ============================================
+   NOTES PAGE
+   ============================================ */
+
+.notes-container {
+    display: grid;
+    gap: var(--spacing-lg);
+}
+
+.subject-section {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.subject-section:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.subject-header {
+    padding: var(--spacing-xl);
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.03), rgba(139, 92, 246, 0.03));
+}
+
+.subject-header:hover {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08));
+}
+
+.subject-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.subject-title i {
+    font-size: 1.75rem;
+    color: var(--primary);
+}
+
+.subject-title h2 {
+    color: var(--gray-900);
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.chapter-count {
+    color: var(--gray-500);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--gray-400);
+    transition: var(--transition);
+    padding: var(--spacing-md);
+}
+
+.toggle-btn:hover {
+    color: var(--primary);
+    transform: rotate(180deg);
+}
+
+.chapters-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.chapters-list.active {
+    max-height: 1000px;
+}
+
+.chapter-item {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.chapter-item:last-child {
+    border-bottom: none;
+}
+
+.chapter-item:hover {
+    background-color: var(--gray-50);
+    padding-left: calc(var(--spacing-xl) + 4px);
+}
+
+.chapter-item i {
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.chapter-item span:first-of-type {
+    flex: 1;
+    color: var(--gray-700);
+    font-weight: 500;
+}
+
+.chapter-item .badge {
+    margin-left: auto;
+}
+
+.chapter-item {
+    cursor: pointer;
+}
+
+/* ============================================
+   NOTES VIEWER STYLING
+   ============================================ */
+
+#noteContent h3 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 0.5rem;
+}
+
+#noteContent h4 {
+    color: var(--gray-900);
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+#noteContent p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+#noteContent ul, #noteContent ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+#noteContent li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+#noteContent table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+}
+
+#noteContent table th,
+#noteContent table td {
+    border: 1px solid var(--gray-300);
+    padding: 0.75rem;
+    text-align: left;
+}
+
+#noteContent table th {
+    background-color: var(--gray-100);
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+#noteContent strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ============================================
+   PDF MANAGEMENT HIERARCHY STYLING
+   ============================================ */
+
+.pdf-container {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.pdf-sidebar {
+    flex: 0 0 300px;
+    background: white;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.pdf-main {
+    flex: 1;
+    background: white;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    padding: 2rem;
+}
+
+/* Stream Level */
+.stream-item {
+    border-bottom: 2px solid var(--gray-100);
+    padding: 0;
+    margin-bottom: 0.5rem;
+}
+
+.stream-header {
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--gray-900);
+    transition: var(--transition);
+}
+
+.stream-header:hover {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+    transform: translateX(4px);
+}
+
+.stream-header i {
+    min-width: 24px;
+    font-size: 1.25rem;
+}
+
+.stream-toggle {
+    width: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stream-toggle.active {
+    transform: rotate(90deg);
+}
+
+/* Subject Level */
+.subject-list {
+    display: none;
+    background: white;
+    padding: 0;
+}
+
+.subject-list.active {
+    display: block;
+}
+
+.subject-item {
+    padding: 0;
+    border-bottom: 1px solid var(--gray-50);
+}
+
+.subject-header {
+    padding: 1rem 1.5rem 1rem 2.5rem;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--gray-50);
+    transition: var(--transition);
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: 1rem;
+}
+
+.subject-header:hover {
+    background-color: #f9f9f9;
+    transform: translateX(4px);
+    color: var(--primary);
+}
+
+.subject-toggle {
+    width: 18px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.subject-toggle.active {
+    transform: rotate(90deg);
+}
+
+/* Chapter/PDF Level */
+.pdf-list {
+    display: none;
+    background: white;
+    padding: 0;
+}
+
+.pdf-list.active {
+    display: block;
+}
+
+.pdf-item {
+    padding: 0.8rem 1.5rem 0.8rem 3.5rem;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: white;
+    transition: var(--transition);
+    color: var(--gray-700);
+    font-size: 0.95rem;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--gray-50);
+}
+
+.pdf-item:hover {
+    background-color: #fef3c7;
+    border-left-color: var(--warning);
+    color: var(--gray-900);
+    transform: translateX(6px);
+    font-weight: 500;
+}
+
+.pdf-item.active {
+    background-color: #fef3c7;
+    border-left-color: var(--warning);
+    color: var(--gray-900);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--warning);
+}
+
+.pdf-item i {
+    color: var(--danger);
+    font-size: 0.9rem;
+}
+
+.pdf-header p {
+    color: var(--gray-500);
+    margin: 0.5rem 0 0 0;
+}
+
+.pdf-meta {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+}
+
+.pdf-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.pdf-content {
+    display: none;
+}
+
+.pdf-content.active {
+    display: block;
+    animation: slideUp 0.4s ease-out;
+}
+
+/* Main Content Area */
+.pdf-viewer {
+    text-align: center;
+    color: var(--gray-500);
+    padding: 3rem;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-viewer i {
+    font-size: 4rem;
+    color: var(--gray-300);
+    margin-bottom: 1rem;
+}
+
+.pdf-content {
+    display: none;
+}
+
+.pdf-content.active {
+    display: block;
+    animation: slideUp 0.4s ease-out;
+}
+
+.pdf-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.pdf-header h2 {
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+}
+
+.pdf-header p {
+    color: var(--gray-500);
+    margin-bottom: 1rem;
+}
+
+.pdf-meta {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+}
+
+.pdf-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* ============================================
+   RANK PREDICTOR PAGE
+   ============================================ */
+
+.predictor-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: start;
+}
+
+.predictor-form {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.predictor-form h2 {
+    color: var(--gray-900);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xl);
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-group label {
+    display: block;
+    color: var(--gray-700);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    transition: var(--transition);
+    color: var(--gray-900);
+    background-color: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-hint {
+    display: block;
+    color: var(--gray-500);
+    font-size: 0.85rem;
+    margin-top: var(--spacing-xs);
+    font-weight: 500;
+}
+
+.predictor-result {
+    display: none;
+}
+
+.predictor-result.active {
+    display: block;
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(400px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(400px);
+    }
+}
+
+.rank-card {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.rank-card h3 {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rank-value {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    display: block;
+}
+
+.rank-category {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    margin-bottom: var(--spacing-xl);
+}
+
+.rank-info {
+    background: white;
+    color: var(--gray-900);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.rank-info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.rank-info-item:last-child {
+    border-bottom: none;
+}
+
+.rank-info-label {
+    font-weight: 500;
+    color: var(--gray-600);
+}
+
+.rank-info-value {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ============================================
+   ANALYTICS PAGE
+   ============================================ */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.weak-topic {
+    margin-bottom: var(--spacing-xl);
+}
+
+.weak-topic:last-child {
+    margin-bottom: 0;
+}
+
+.weak-topic h4 {
+    color: var(--gray-900);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.weak-topic .progress-bar {
+    margin-bottom: var(--spacing-md);
+}
+
+.weak-topic .progress-percent {
+    display: block;
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   PROFILE PAGE
+   ============================================ */
+
+.profile-container {
+    display: grid;
+    gap: var(--spacing-lg);
+}
+
+.profile-card {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-xl);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    padding-bottom: var(--spacing-2xl);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-header img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+}
+
+.profile-info h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+}
+
+.profile-info p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat .label {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat .value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+
+
+/* ============================================
+   TOGGLE SWITCH
+   ============================================ */
+
+.toggle-switch {
+    display: inline-block;
+    position: relative;
+    width: 50px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-switch span {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--gray-300);
+    transition: var(--transition);
+    border-radius: 28px;
+}
+
+.toggle-switch span::before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: var(--transition);
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + span {
+    background-color: var(--success);
+}
+
+.toggle-switch input:checked + span::before {
+    transform: translateX(22px);
+}
+
+/* ============================================
+   FADE IN ANIMATION
+   ============================================ */
+
+.fade-in {
+    animation: fadeInCards 0.5s ease-out backwards;
+}
+
+.fade-in:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.fade-in:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.fade-in:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.fade-in:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.fade-in:nth-child(n + 5) {
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeInCards {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   DARK MODE STYLING
+   ============================================ */
+
+/* Ensure text is always visible in both themes */
+.card h2, .card-header h2 {
+    color: inherit;
+}
+
+.page-header h1 {
+    color: inherit;
+}
+
+.page-header p {
+    color: inherit;
+}
+
+.stat-content h3 {
+    color: inherit;
+}
+
+.stat-value {
+    color: inherit;
+}
+
+.test-item h4 {
+    color: inherit;
+}
+
+.test-info h4 {
+    color: inherit;
+}
+
+.progress-header {
+    color: inherit;
+}
+
+.subject-title h2 {
+    color: inherit;
+}
+
+.subject-header {
+    color: inherit;
+}
+
+.setting-info h4 {
+    color: inherit;
+}
+
+.setting-info p {
+    color: inherit;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .predictor-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+    
+    .sidebar.open {
+        left: 0;
+    }
+    
+    .navbar {
+        gap: var(--spacing-md);
+    }
+    
+    .page-container {
+        padding: var(--spacing-lg);
+    }
+    
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tests-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .navbar-left {
+        flex: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header h1 {
+        font-size: 1.25rem;
+    }
+    
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stat-icon {
+        margin: 0 auto;
+    }
+    
+    .filters-bar {
+        flex-direction: column;
+    }
+    
+    .filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>PrepMaster</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="mock-tests">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Mock Tests</span>
+                </a>
+                <a href="#" class="nav-item" data-page="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Notes</span>
+                </a>
+                <a href="#" class="nav-item" data-page="pdfs">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Study Materials</span>
+                </a>
+                <a href="#" class="nav-item" data-page="rank-predictor">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Rank Predictor</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <i class="fas fa-bar-chart"></i>
+                    <span>Performance Analytics</span>
+                </a>
+                <!-- <a href="#" class="nav-item" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a> -->
+
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <div>
+                        <h1 class="navbar-title">Welcome, Shaikh!</h1>
+                        <p class="navbar-subtitle">     Continue your learning journey</p>
+                    </div>
+                </div>
+
+                <!-- <div class="navbar-right">
+                    <div class="user-dropdown">
+                        <button class="user-avatar">
+                            <img src="https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="User">
+                        </button>
+                        <div class="dropdown-menu">
+                             <a href="#" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </a> 
+                            
+                             <a href="contact.html" class="dropdown-item">
+                                <i class="fas fa-envelope"></i> Messages
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item danger">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div> --> 
+            </header>
+
+            <!-- Page Container -->
+            <div class="page-container">
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboard">
+                    <div class="page-header">
+                        <h1>Welcome, Shaikh! 👋</h1>
+                        <p>Continue your learning journey</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card fade-in">
+                            <div class="stat-icon accuracy">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Overall Accuracy</h3>
+                                <p class="stat-value">0%</p>
+                                <span class="stat-change">Take a test to get started</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card fade-in">
+                            <div class="stat-icon tests">
+                                <i class="fas fa-pencil-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Tests Completed</h3>
+                                <p class="stat-value">0</p>
+                                <span class="stat-change">Start your first test now</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card fade-in">
+                            <div class="stat-icon rank">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Predicted Rank</h3>
+                                <p class="stat-value">0</p>
+                                <span class="stat-change">Complete tests to predict rank</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card fade-in">
+                            <div class="stat-icon progress">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Learning Streak</h3>
+                                <p class="stat-value">0 Days</p>
+                                <span class="stat-change">Start studying today!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-row">
+                        <!-- Performance Chart -->
+                        <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Performance Trend</h2>
+                                <div class="time-filter">
+                                    <button class="filter-btn active">1W</button>
+                                    <button class="filter-btn">1M</button>
+                                    <button class="filter-btn">3M</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Subject Scores -->
+                        <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Subject Scores</h2>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="subjectChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Study Progress & Recent Tests -->
+                    <div class="dashboard-row">
+                        <!-- Study Progress -->
+                        <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Study Progress</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="progress-item">
+                                    <div class="progress-header">
+                                        <span>Physics</span>
+                                        <span class="progress-percent">75%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-header">
+                                        <span>Chemistry</span>
+                                        <span class="progress-percent">82%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 82%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-header">
+                                        <span>Mathematics</span>
+                                        <span class="progress-percent">68%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 68%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-header">
+                                        <span>Biology</span>
+                                        <span class="progress-percent">80%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Tests -->
+                        <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Recent Mock Tests</h2>
+                                <a href="#" class="view-all">View All →</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="test-item">
+                                    <div class="test-info">
+                                        <h4>Chemistry Fundamentals</h4>
+                                        <p class="test-meta">2 days ago</p>
+                                    </div>
+                                    <div class="test-score">
+                                        <span class="score">92/100</span>
+                                        <span class="badge success">Excellent</span>
+                                    </div>
+                                </div>
+
+                                <div class="test-item">
+                                    <div class="test-info">
+                                        <h4>Physics - Mechanics</h4>
+                                        <p class="test-meta">4 days ago</p>
+                                    </div>
+                                    <div class="test-score">
+                                        <span class="score">78/100</span>
+                                        <span class="badge warning">Good</span>
+                                    </div>
+                                </div>
+
+                                <div class="test-item">
+                                    <div class="test-info">
+                                        <h4>Maths - Integration</h4>
+                                        <p class="test-meta">1 week ago</p>
+                                    </div>
+                                    <div class="test-score">
+                                        <span class="score">65/100</span>
+                                        <span class="badge warning">Needs Work</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mock Tests Page -->
+                <div class="page" id="mock-tests">
+                    <div class="page-header">
+                        <h1>Mock Tests</h1>
+                        <p>Test your knowledge across all subjects</p>
+                    </div>
+
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <label>Difficulty:</label>
+                            <select id="difficultyFilter">
+                                <option value="">All Levels</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Subject:</label>
+                            <select id="subjectFilter">
+                                <option value="">All Subjects</option>
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="biology">Biology</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Selected Difficulty Box -->
+                    <div id="selectedDifficultyBox" style="display: none; margin-bottom: 2rem; background: white; padding: 1.5rem; border-radius: 0.75rem; border: 2px solid var(--primary); box-shadow: var(--shadow-md);">
+                        <h3 style="color: var(--gray-900); margin-bottom: 0.5rem;">
+                            <i class="fas fa-filter" style="color: var(--primary); margin-right: 0.5rem;"></i>
+                            Selected Difficulty:
+                        </h3>
+                        <p id="difficultyDisplay" style="font-size: 1.2rem; font-weight: 600; color: var(--primary); margin: 0;"></p>
+                    </div>
+
+                    <!-- Tests Grid -->
+                    <div class="tests-grid" id="testsGrid">
+                        <div class="test-card fade-in" data-difficulty="hard" data-subject="">
+                            <div class="test-header">
+                                <h3>Full Length Test 1</h3>
+                                <span class="difficulty-badge hard">Hard</span>
+                            </div>
+                            <div class="test-meta">
+                                <span><i class="fas fa-clock"></i> 5 mins</span>
+                                <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                            </div>
+                            <p class="test-description">Complete test simulating actual exam conditions. All subjects combined.</p>
+                            <div class="test-progress">
+                                <span class="attempts">Attempts: 0</span>
+                            </div>
+                            <button class="btn btn-primary btn-block start-test-btn" data-test-id="test1">Start Test</button>
+                        </div>
+
+                        <div class="test-card fade-in" data-difficulty="medium" data-subject="physics">
+                            <div class="test-header">
+                                <h3>Physics - Mechanics</h3>
+                                <span class="difficulty-badge medium">Medium</span>
+                            </div>
+                            <div class="test-meta">
+                                <span><i class="fas fa-clock"></i> 5 mins</span>
+                                <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                            </div>
+                            <p class="test-description">Test your understanding of mechanics concepts including motion and forces.</p>
+                            <div class="test-progress">
+                                <span class="attempts">Attempts: 0</span>
+                            </div>
+                            <button class="btn btn-primary btn-block start-test-btn" data-test-id="test2">Start Test</button>
+                        </div>
+
+                        <div class="test-card fade-in" data-difficulty="hard" data-subject="chemistry">
+                            <div class="test-header">
+                                <h3>Chemistry - Organic</h3>
+                                <span class="difficulty-badge hard">Hard</span>
+                            </div>
+                            <div class="test-meta">
+                                <span><i class="fas fa-clock"></i> 5 mins</span>
+                                <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                            </div>
+                            <p class="test-description">Deep dive into organic chemistry with structure and reaction mechanisms.</p>
+                            <div class="test-progress">
+                                <span class="attempts">Attempts: 0</span>
+                            </div>
+                            <button class="btn btn-primary btn-block start-test-btn" data-test-id="test3">Start Test</button>
+                        </div>
+
+                        <div class="test-card fade-in" data-difficulty="easy" data-subject="mathematics">
+                            <div class="test-header">
+                                <h3>Mathematics - Integration</h3>
+                                <span class="difficulty-badge easy">Easy</span>
+                            </div>
+                            <div class="test-meta">
+                                <span><i class="fas fa-clock"></i> 5 mins</span>
+                                <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                            </div>
+                            <p class="test-description">Master integration techniques and applications. Beginner-friendly test.</p>
+                            <div class="test-progress">
+                                <span class="attempts">Attempts: 0</span>
+                            </div>
+                            <button class="btn btn-primary btn-block start-test-btn" data-test-id="test4">Start Test</button>
+                        </div>
+
+                        <div class="test-card fade-in" data-difficulty="medium" data-subject="biology">
+                            <div class="test-header">
+                                <h3>Biology - Cell Biology</h3>
+                                <span class="difficulty-badge medium">Medium</span>
+                            </div>
+                            <div class="test-meta">
+                                <span><i class="fas fa-clock"></i> 5 mins</span>
+                                <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                            </div>
+                            <p class="test-description">Comprehensive test on cell structure, function, and biological processes.</p>
+                            <div class="test-progress">
+                                <span class="attempts">Attempts: 0</span>
+                            </div>
+                            <button class="btn btn-primary btn-block start-test-btn" data-test-id="test5">Start Test</button>
+                        </div>
+
+                        <div class="test-card fade-in" data-difficulty="hard" data-subject="">
+                            <div class="test-header">
+                                <h3>Advanced Physics - Quantum</h3>
+                                <span class="difficulty-badge hard">Hard</span>
+                            </div>
+                            <div class="test-meta">
+                                <span><i class="fas fa-clock"></i> 5 mins</span>
+                                <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                            </div>
+                            <p class="test-description">Challenge yourself with quantum mechanics and wave-particle duality concepts.</p>
+                            <div class="test-progress">
+                                <span class="attempts">Attempts: 0</span>
+                            </div>
+                            <button class="btn btn-primary btn-block start-test-btn" data-test-id="test6">Start Test</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Interface Page -->
+                <div class="page" id="test-interface">
+                    <div style="background: white; border-radius: 1rem; padding: 2rem; box-shadow: var(--shadow-lg);">
+                        <!-- Timer and Test Header -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--gray-200);">
+                            <div>
+                                <h2 id="testTitle" style="color: var(--gray-900); margin: 0;"></h2>
+                                <p id="testMeta" style="color: var(--gray-500); margin: 0.5rem 0 0 0;"></p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 0.9rem; color: var(--gray-600); font-weight: 500; margin-bottom: 0.5rem;">Time Remaining</div>
+                                <div id="timer" style="font-size: 2.5rem; font-weight: 700; color: var(--danger); font-family: 'Courier New', monospace;">05:00</div>
+                            </div>
+                        </div>
+
+                        <!-- Question Container -->
+                        <div id="questionContainer" style="margin-bottom: 2rem;"></div>
+
+                        <!-- Question Navigation -->
+                        <div style="display: flex; gap: 1rem; justify-content: space-between; margin-bottom: 2rem;">
+                            <button id="prevBtn" class="btn btn-secondary" style="flex: 1;">← Previous</button>
+                            <div style="flex: 1; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;" id="questionNav"></div>
+                            <button id="nextBtn" class="btn btn-secondary" style="flex: 1;">Next →</button>
+                        </div>
+
+                        <!-- Submit Test Button -->
+                        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                            <button id="submitBtn" class="btn btn-primary" style="flex: 2; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 700;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i> Submit Test</button>
+                            <button id="cancelBtn" class="btn btn-secondary" style="flex: 1; padding: 1rem 1.5rem;"><i class="fas fa-times" style="margin-right: 0.5rem;"></i> Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes Page -->
+                <div class="page" id="notes">
+                    <div class="page-header">
+                        <h1>Study Notes</h1>
+                        <p>Organize and review your notes by subject</p>
+                    </div>
+
+                    <div class="notes-container">
+                        <div class="subject-section fade-in">
+                            <div class="subject-header">
+                                <div class="subject-title">
+                                    <i class="fas fa-atom"></i>
+                                    <h2>Physics</h2>
+                                    <span class="chapter-count">12 chapters</span>
+                                </div>
+                                <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <div class="chapters-list active">
+                                <div class="chapter-item" onclick="openNote('Chapter 1: Motion and Forces', 'Physics')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 1: Motion and Forces</span>
+                                    <span class="badge info">4 notes</span>
+                                </div>
+                                <div class="chapter-item" onclick="openNote('Chapter 2: Energy and Work', 'Physics')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 2: Energy and Work</span>
+                                    <span class="badge info">3 notes</span>
+                                </div>
+                                <div class="chapter-item" onclick="openNote('Chapter 3: Waves and Oscillations', 'Physics')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 3: Waves and Oscillations</span>
+                                    <span class="badge info">5 notes</span>
+                                </div>
+                                <div class="chapter-item">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 4: Electricity and Magnetism</span>
+                                    <span class="badge info">6 notes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="subject-section fade-in">
+                            <div class="subject-header">
+                                <div class="subject-title">
+                                    <i class="fas fa-flask"></i>
+                                    <h2>Chemistry</h2>
+                                    <span class="chapter-count">14 chapters</span>
+                                </div>
+                                <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <div class="chapters-list active">
+                                <div class="chapter-item" onclick="openNote('Chapter 1: Atomic Structure', 'Chemistry')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 1: Atomic Structure</span>
+                                    <span class="badge info">3 notes</span>
+                                </div>
+                                <div class="chapter-item" onclick="openNote('Chapter 2: Chemical Bonding', 'Chemistry')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 2: Chemical Bonding</span>
+                                    <span class="badge info">4 notes</span>
+                                </div>
+                                <div class="chapter-item">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 3: Thermodynamics</span>
+                                    <span class="badge info">5 notes</span>
+                                </div>
+                                <div class="chapter-item">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 4: Organic Chemistry</span>
+                                    <span class="badge info">7 notes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="subject-section fade-in">
+                            <div class="subject-header">
+                                <div class="subject-title">
+                                    <i class="fas fa-square-root-alt"></i>
+                                    <h2>Mathematics</h2>
+                                    <span class="chapter-count">11 chapters</span>
+                                </div>
+                                <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <div class="chapters-list active">
+                                <div class="chapter-item" onclick="openNote('Chapter 1: Algebra Basics', 'Mathematics')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 1: Algebra Basics</span>
+                                    <span class="badge info">3 notes</span>
+                                </div>
+                                <div class="chapter-item" onclick="openNote('Chapter 2: Calculus - Limits', 'Mathematics')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 2: Calculus - Limits</span>
+                                    <span class="badge info">4 notes</span>
+                                </div>
+                                <div class="chapter-item">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 3: Integration</span>
+                                    <span class="badge info">5 notes</span>
+                                </div>
+                                <div class="chapter-item">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 4: Coordinate Geometry</span>
+                                    <span class="badge info">4 notes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="subject-section fade-in">
+                            <div class="subject-header">
+                                <div class="subject-title">
+                                    <i class="fas fa-dna"></i>
+                                    <h2>Biology</h2>
+                                    <span class="chapter-count">13 chapters</span>
+                                </div>
+                                <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <div class="chapters-list active">
+                                <div class="chapter-item" onclick="openNote('Chapter 1: Cell Biology', 'Biology')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 1: Cell Biology</span>
+                                    <span class="badge info">4 notes</span>
+                                </div>
+                                <div class="chapter-item" onclick="openNote('Chapter 2: Genetics and Evolution', 'Biology')">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 2: Genetics and Evolution</span>
+                                    <span class="badge info">5 notes</span>
+                                </div>
+                                <div class="chapter-item">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 3: Ecology</span>
+                                    <span class="badge info">4 notes</span>
+                                </div>
+                                <div class="chapter-item">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Chapter 4: Human Physiology</span>
+                                    <span class="badge info">6 notes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes Viewer Page -->
+                <div class="page" id="notes-viewer">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--gray-200);">
+                        <div>
+                            <h2 id="noteTitle" style="color: var(--gray-900); margin: 0; font-size: 1.75rem;"></h2>
+                            <p id="noteSubject" style="color: var(--gray-500); margin: 0.5rem 0 0 0;"></p>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button id="backToNotesBtn" class="btn btn-secondary">← Back to Notes</button>
+                        </div>
+                    </div>
+                    
+                    <div id="noteContent" style="background: white; padding: 2rem; border-radius: 1rem; border: 1px solid var(--gray-200); box-shadow: var(--shadow-md); line-height: 1.8; color: var(--gray-800); font-size: 1rem;">
+                        <!-- Note content will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Study Materials (PDFs) Page -->
+                <div class="page" id="pdfs">
+                    <div class="page-header">
+                        <h1>Study Materials</h1>
+                        <p>Access organized study materials by stream, course, semester, and subject</p>
+                    </div>
+
+                    <div class="pdf-container">
+                        <!-- PDF Sidebar Navigation -->
+                        <div class="pdf-sidebar">
+                            <div id="pdfHierarchy">
+                                <!-- Streams will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- PDF Viewer Area -->
+                        <div class="pdf-main">
+                            <div id="pdfViewerArea">
+                                <div class="pdf-viewer">
+                                    <i class="fas fa-book-open"></i>
+                                    <p>Select a PDF from the sidebar to view details</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank Predictor Page -->
+                <div class="page" id="rank-predictor">
+                    <div class="page-header">
+                        <h1>Rank Predictor</h1>
+                        <p>Get your predicted rank based on performance</p>
+                    </div>
+
+                    <div class="predictor-container">
+                        <div class="predictor-form fade-in">
+                            <h2>Calculate Your Predicted Rank</h2>
+                            <form id="rankForm">
+                                <div class="form-group">
+                                    <label for="marks">Total Marks Obtained</label>
+                                    <input type="number" id="marks" placeholder="Enter marks" min="0" max="720" required>
+                                    <span class="form-hint">Out of 720</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="category">Category</label>
+                                    <select id="category" required>
+                                        <option value="">Select Category</option>
+                                        <option value="general">General</option>
+                                        <option value="obc">OBC</option>
+                                        <option value="sc">SC</option>
+                                        <option value="st">ST</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="physics">Physics Score (out of 240)</label>
+                                    <input type="number" id="physics" placeholder="Enter score" min="0" max="240" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="chemistry">Chemistry Score (out of 240)</label>
+                                    <input type="number" id="chemistry" placeholder="Enter score" min="0" max="240" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="biology">Biology/Maths Score (out of 240)</label>
+                                    <input type="number" id="biology" placeholder="Enter score" min="0" max="240" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block">Predict Rank</button>
+                            </form>
+                        </div>
+
+                        <div id="rankResult" class="predictor-result">
+                            <!-- Result will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Analytics Page -->
+                <div class="page" id="analytics">
+                    <div class="page-header">
+                        <h1>Performance Analytics</h1>
+                        <p>Detailed insights into your learning progress</p>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Accuracy by Subject</h2>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="accuracyChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Time Spent Analysis</h2>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="timeChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Question Type Performance</h2>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="questionChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Weak Topics</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="weak-topic">
+                                    <h4>Organic Chemistry Reactions</h4>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 35%; background: #ef4444;"></div>
+                                    </div>
+                                    <span class="progress-percent">35% Accuracy</span>
+                                </div>
+                                <div class="weak-topic">
+                                    <h4>3D Geometry</h4>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 45%; background: #f97316;"></div>
+                                    </div>
+                                    <span class="progress-percent">45% Accuracy</span>
+                                </div>
+                                <div class="weak-topic">
+                                    <h4>Quantum Mechanics</h4>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 52%; background: #eab308;"></div>
+                                    </div>
+                                    <span class="progress-percent">52% Accuracy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Page -->
+                <div class="page" id="profile">
+                    <div class="page-header">
+                        <h1>My Profile</h1>
+                        <p>Manage your account information</p>
+                    </div>
+
+                    <div class="profile-container">
+                        <div class="profile-card fade-in">
+                            <div class="profile-header">
+                                <img src="https://ui-avatars.com/api/?name=Alex+Kumar&size=120&background=6366f1&color=fff" alt="Profile">
+                                <div class="profile-info">
+                                    <h2>Alex Kumar</h2>
+                                    <p>JEE Aspirant</p>
+                                </div>
+                            </div>
+
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="label">Tests Taken</span>
+                                    <span class="value">24</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Avg. Score</span>
+                                    <span class="value">78.5%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Rank</span>
+                                    <span class="value">1,245</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Study Days</span>
+                                    <span class="value">45</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="card fade-in">
+                            <div class="card-header">
+                                <h2>Personal Information</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" value="Alex Kumar" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" value="alex.kumar@example.com" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" value="+91 98765 43210" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Board/Exam Type</label>
+                                    <input type="text" value="JEE Main & Advanced" disabled>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+
+// ============================================
+// PAGE NAVIGATION
+// ============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+            });
+            
+            // Add active class to clicked item
+            item.classList.add('active');
+            
+            // Get the page id
+            const pageId = item.getAttribute('data-page');
+            
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Reapply theme to page
+            const currentTheme = localStorage.getItem('selectedTheme') || 'light';
+            setTimeout(() => {
+                updatePageColors(currentTheme);
+            }, 100);
+            
+            // Update dashboard when navigating to it
+            if (pageId === 'dashboard') {
+                setTimeout(() => {
+                    updateDashboard();
+                }, 100);
+            }
+            
+            // Initialize charts if needed
+            if (pageId === 'analytics') {
+                initAnalyticsCharts();
+            }
+        });
+    });
+});
+
+// ============================================
+// USER DROPDOWN
+// ============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    const userAvatar = document.querySelector('.user-avatar');
+    const userDropdown = document.querySelector('.user-dropdown');
+
+    if (userAvatar) {
+        userAvatar.addEventListener('click', (e) => {
+            e.preventDefault();
+            userDropdown.classList.toggle('active');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!userDropdown.contains(e.target) && e.target !== userAvatar) {
+                userDropdown.classList.remove('active');
+            }
+        });
+    }
+});
+
+// ============================================
+// NOTES PAGE - EXPANDABLE SECTIONS
+// ============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.subject-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const section = header.parentElement;
+            const chaptersList = section.querySelector('.chapters-list');
+            const toggleBtn = header.querySelector('.toggle-btn');
+            
+            chaptersList.classList.toggle('active');
+            toggleBtn.style.transform = chaptersList.classList.contains('active') 
+                ? 'rotate(180deg)' 
+                : 'rotate(0deg)';
+        });
+    });
+});
+
+// ============================================
+// RANK PREDICTOR LOGIC
+// ============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    const rankForm = document.getElementById('rankForm');
+    const rankResult = document.getElementById('rankResult');
+
+    if (rankForm) {
+        rankForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const marks = parseInt(document.getElementById('marks').value);
+            const category = document.getElementById('category').value;
+            const physics = parseInt(document.getElementById('physics').value);
+            const chemistry = parseInt(document.getElementById('chemistry').value);
+            const biology = parseInt(document.getElementById('biology').value);
+            
+            // Simple rank prediction algorithm
+            const percentile = (marks / 720) * 100;
+            const baseRank = Math.floor(1000000 - (percentile * 10000));
+            
+            // Category-based adjustments
+            let categoryMultiplier = 1;
+            if (category === 'obc') categoryMultiplier = 0.75;
+            if (category === 'sc') categoryMultiplier = 0.5;
+            if (category === 'st') categoryMultiplier = 0.45;
+            
+            const predictedRank = Math.ceil(baseRank * categoryMultiplier);
+        
+        // Subject analysis
+        const subjectScores = [
+            { name: 'Physics', score: physics, max: 240 },
+            { name: 'Chemistry', score: chemistry, max: 240 },
+            { name: 'Biology/Maths', score: biology, max: 240 }
+        ];
+        
+        const avgAccuracy = ((marks / 720) * 100).toFixed(1);
+        const strongestSubject = subjectScores.reduce((prev, current) => 
+            ((prev.score / prev.max) > (current.score / current.max)) ? prev : current
+        );
+        const weakestSubject = subjectScores.reduce((prev, current) => 
+            ((prev.score / prev.max) < (current.score / current.max)) ? prev : current
+        );
+        
+        // Display result
+        rankResult.innerHTML = `
+            <div class="fade-in">
+                <div class="rank-card">
+                    <h3>Your Predicted Rank</h3>
+                    <span class="rank-value">${predictedRank.toLocaleString()}</span>
+                    <div class="rank-category">Category: ${category.toUpperCase()}</div>
+                    <div class="rank-info">
+                        <div class="rank-info-item">
+                            <span class="rank-info-label">Percentile</span>
+                            <span class="rank-info-value">${percentile.toFixed(2)}%</span>
+                        </div>
+                        <div class="rank-info-item">
+                            <span class="rank-info-label">Total Score</span>
+                            <span class="rank-info-value">${marks}/720</span>
+                        </div>
+                        <div class="rank-info-item">
+                            <span class="rank-info-label">Accuracy</span>
+                            <span class="rank-info-value">${avgAccuracy}%</span>
+                        </div>
+                        <div class="rank-info-item">
+                            <span class="rank-info-label">Strongest</span>
+                            <span class="rank-info-value">${strongestSubject.name}</span>
+                        </div>
+                        <div class="rank-info-item">
+                            <span class="rank-info-label">Needs Work</span>
+                            <span class="rank-info-value">${weakestSubject.name}</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="color: var(--gray-600); text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                    This is an estimate based on current performance. Keep practicing to improve your rank!
+                </p>
+            </div>
+        `;
+        rankResult.classList.add('active');
+    });
+    }
+});
+
+// ============================================
+// CHARTS INITIALIZATION
+// ============================================
+
+let performanceChart = null;
+let subjectChart = null;
+let accuracyChart = null;
+let timeChart = null;
+let questionChart = null;
+
+function initDashboardCharts() {
+    // Performance Trend Chart
+    const performanceCtx = document.getElementById('performanceChart');
+    if (performanceCtx && !performanceChart) {
+        performanceChart = new Chart(performanceCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Score Trend',
+                    data: [65, 72, 68, 78, 82, 85, 88],
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99, 102, 241, 0.05)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#6366f1',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 8,
+                    shadowColor: 'rgba(99, 102, 241, 0.3)',
+                    shadowBlur: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            font: { size: 12, weight: '600' },
+                            color: '#374151',
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    },
+                    filler: {
+                        propagate: true
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: '#f3f4f6',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#6b7280',
+                            font: { size: 12, weight: '500' }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#6b7280',
+                            font: { size: 12, weight: '500' }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    // Subject Scores Chart
+    const subjectCtx = document.getElementById('subjectChart');
+    if (subjectCtx && !subjectChart) {
+        subjectChart = new Chart(subjectCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+                datasets: [{
+                    label: 'Average Score',
+                    data: [75, 82, 68, 80],
+                    backgroundColor: [
+                        '#6366f1',
+                        '#8b5cf6',
+                        '#ec4899',
+                        '#10b981'
+                    ],
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    shadowColor: 'rgba(0, 0, 0, 0.1)',
+                    shadowBlur: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                indexAxis: 'y',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: '#f3f4f6',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#6b7280',
+                            font: { size: 12, weight: '500' }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#6b7280',
+                            font: { size: 12, weight: '600' }
+                        }
+                    }
+                }
+            }
+        });
+    }
+}
+
+function initAnalyticsCharts() {
+    const stats = calculateDashboardStats();
+    
+    // Accuracy by Subject
+    const accuracyCtx = document.getElementById('accuracyChart');
+    if (accuracyCtx && !accuracyChart) {
+        const subjects = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+        const accuracies = subjects.map(s => stats.subjectAccuracy[s] || 0);
+        
+        accuracyChart = new Chart(accuracyCtx, {
+            type: 'doughnut',
+            data: {
+                labels: subjects,
+                datasets: [{
+                    data: accuracies,
+                    backgroundColor: [
+                        '#6366f1',
+                        '#8b5cf6',
+                        '#ec4899',
+                        '#10b981'
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 12, weight: '600' },
+                            color: '#374151',
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    }
+                }
+            }
+        });
+    } else if (accuracyChart) {
+        const subjects = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+        const accuracies = subjects.map(s => stats.subjectAccuracy[s] || 0);
+        accuracyChart.data.datasets[0].data = accuracies;
+        accuracyChart.update();
+    }
+    
+    // Time Spent Analysis
+    const timeCtx = document.getElementById('timeChart');
+    if (timeCtx && !timeChart) {
+        timeChart = new Chart(timeCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Hours Studied',
+                    data: stats.allTests.length > 0 ? [4, 5, 3, 6, 5, 7, 4] : [0, 0, 0, 0, 0, 0, 0],
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                    borderWidth: 2,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#6366f1',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 8,
+                        grid: {
+                            color: '#f3f4f6'
+                        },
+                        ticks: {
+                            color: '#6b7280',
+                            font: { size: 12, weight: '500' }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            font: { size: 12, weight: '600' },
+                            color: '#374151'
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    // Question Type Performance
+    const questionCtx = document.getElementById('questionChart');
+    if (questionCtx && !questionChart) {
+        questionChart = new Chart(questionCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Single Select', 'Multiple Select', 'Numerical', 'Comprehension', 'Integer'],
+                datasets: [{
+                    label: 'Accuracy %',
+                    data: stats.allTests.length > 0 ? [82, 78, 72, 85, 68] : [0, 0, 0, 0, 0],
+                    backgroundColor: [
+                        '#10b981',
+                        '#3b82f6',
+                        '#f59e0b',
+                        '#8b5cf6',
+                        '#ef4444'
+                    ],
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                indexAxis: 'y',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: '#f3f4f6',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#6b7280',
+                            font: { size: 12, weight: '500' }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#6b7280',
+                            font: { size: 12, weight: '600' }
+                        }
+                    }
+                }
+            }
+        });
+    }
+}
+
+// Initialize dashboard charts on page load
+window.addEventListener('DOMContentLoaded', () => {
+    initDashboardCharts();
+    updateDashboard();
+});
+
+
+
+
+
+// ============================================
+// SMOOTH SCROLL FOR INTERNAL LINKS
+// ============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#' && !href.includes('data-page')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+});
+
+// ============================================
+// RESPONSIVE SIDEBAR TOGGLE (Mobile)
+// ============================================
+
+function setupMobileMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const mainContent = document.querySelector('.main-content');
+    
+    // Check if we need mobile menu
+    if (window.innerWidth <= 768) {
+        // Create mobile menu toggle button
+        if (!document.querySelector('.mobile-menu-toggle')) {
+            const toggleBtn = document.createElement('button');
+            toggleBtn.className = 'mobile-menu-toggle';
+            toggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            toggleBtn.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 1001;
+                background: var(--primary);
+                color: white;
+                border: none;
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                cursor: pointer;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+            `;
+            
+            if (window.innerWidth <= 768) {
+                toggleBtn.style.display = 'flex';
+            }
+            
+            document.body.appendChild(toggleBtn);
+            
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+            });
+            
+            // Close sidebar when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!sidebar.contains(e.target) && e.target !== toggleBtn && !toggleBtn.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+    }
+}
+
+window.addEventListener('resize', setupMobileMenu);
+setupMobileMenu();
+
+// ============================================
+// SETTINGS PAGE FUNCTIONALITY
+// ============================================
+
+// Theme switching functionality
+function changeTheme(theme) {
+    localStorage.setItem('selectedTheme', theme);
+    applyTheme(theme);
+}
+
+function applyTheme(theme) {
+    const root = document.documentElement;
+    
+    if (theme === 'dark') {
+        // Dark Theme
+        root.style.setProperty('--primary', '#818cf8');
+        root.style.setProperty('--primary-dark', '#6366f1');
+        root.style.setProperty('--primary-light', '#a5b4fc');
+        root.style.setProperty('--secondary', '#a78bfa');
+        root.style.setProperty('--success', '#34d399');
+        root.style.setProperty('--warning', '#fbbf24');
+        root.style.setProperty('--danger', '#ef4444');
+        root.style.setProperty('--error', '#dc2626');
+        
+        root.style.setProperty('--gray-50', '#1f2937');
+        root.style.setProperty('--gray-100', '#374151');
+        root.style.setProperty('--gray-200', '#4b5563');
+        root.style.setProperty('--gray-300', '#6b7280');
+        root.style.setProperty('--gray-400', '#9ca3af');
+        root.style.setProperty('--gray-500', '#d1d5db');
+        root.style.setProperty('--gray-600', '#e5e7eb');
+        root.style.setProperty('--gray-700', '#f3f4f6');
+        root.style.setProperty('--gray-800', '#f9fafb');
+        root.style.setProperty('--gray-900', '#ffffff');
+        
+        document.body.style.backgroundColor = '#111827';
+        document.body.style.color = '#f3f4f6';
+        document.body.style.colorScheme = 'dark';
+        
+        localStorage.setItem('currentTheme', 'dark');
+    } else {
+        // Light Theme (default)
+        root.style.setProperty('--primary', '#6366f1');
+        root.style.setProperty('--primary-dark', '#4f46e5');
+        root.style.setProperty('--primary-light', '#818cf8');
+        root.style.setProperty('--secondary', '#8b5cf6');
+        root.style.setProperty('--success', '#10b981');
+        root.style.setProperty('--warning', '#f59e0b');
+        root.style.setProperty('--danger', '#ef4444');
+        root.style.setProperty('--error', '#dc2626');
+        
+        root.style.setProperty('--gray-50', '#f9fafb');
+        root.style.setProperty('--gray-100', '#f3f4f6');
+        root.style.setProperty('--gray-200', '#e5e7eb');
+        root.style.setProperty('--gray-300', '#d1d5db');
+        root.style.setProperty('--gray-400', '#9ca3af');
+        root.style.setProperty('--gray-500', '#6b7280');
+        root.style.setProperty('--gray-600', '#4b5563');
+        root.style.setProperty('--gray-700', '#374151');
+        root.style.setProperty('--gray-800', '#1f2937');
+        root.style.setProperty('--gray-900', '#111827');
+        
+        document.body.style.backgroundColor = '#FFFFFF';
+        document.body.style.color = '#111827';
+        document.body.style.colorScheme = 'light';
+        
+        localStorage.setItem('currentTheme', 'light');
+    }
+    
+    // Update all text and background colors
+    updatePageColors(theme);
+}
+
+function updatePageColors(theme) {
+    const textColorLight = '#f3f4f6';
+    const textColorDark = '#111827';
+    
+    // Update all cards
+    document.querySelectorAll('.card').forEach(card => {
+        if (theme === 'dark') {
+            card.style.backgroundColor = '#1f2937';
+            card.style.borderColor = '#4b5563';
+            card.style.color = textColorLight;
+        } else {
+            card.style.backgroundColor = '#ffffff';
+            card.style.borderColor = '#e5e7eb';
+            card.style.color = textColorDark;
+        }
+    });
+    
+    // Update sidebar
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+        if (theme === 'dark') {
+            sidebar.style.backgroundColor = '#1f2937';
+            sidebar.style.borderRightColor = '#4b5563';
+            sidebar.style.color = textColorLight;
+        } else {
+            sidebar.style.backgroundColor = '#ffffff';
+            sidebar.style.borderRightColor = '#e5e7eb';
+            sidebar.style.color = textColorDark;
+        }
+    }
+    
+    // Update navbar
+    const navbar = document.querySelector('.navbar');
+    if (navbar) {
+        if (theme === 'dark') {
+            navbar.style.backgroundColor = '#1f2937';
+            navbar.style.borderBottomColor = '#4b5563';
+            navbar.style.color = textColorLight;
+        } else {
+            navbar.style.backgroundColor = '#ffffff';
+            navbar.style.borderBottomColor = '#e5e7eb';
+            navbar.style.color = textColorDark;
+        }
+    }
+    
+    // Update navbar subtitle color
+    document.querySelectorAll('.navbar-subtitle').forEach(el => {
+        el.style.color = theme === 'dark' ? '#9ca3af' : '#6b7280';
+    });
+    
+    // Update page container
+    const pageContainer = document.querySelector('.page-container');
+    if (pageContainer) {
+        if (theme === 'dark') {
+            pageContainer.style.backgroundColor = '#111827';
+            pageContainer.style.color = textColorLight;
+        } else {
+            pageContainer.style.backgroundColor = '#f9fafb';
+            pageContainer.style.color = textColorDark;
+        }
+    }
+    
+    // Update all heading and text elements
+    document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, label, a, li, td, th').forEach(el => {
+        el.style.color = theme === 'dark' ? textColorLight : textColorDark;
+    });
+    
+    // Update input fields
+    document.querySelectorAll('input, select, textarea').forEach(input => {
+        if (theme === 'dark') {
+            input.style.backgroundColor = '#374151';
+            input.style.borderColor = '#4b5563';
+            input.style.color = textColorLight;
+        } else {
+            input.style.backgroundColor = '#ffffff';
+            input.style.borderColor = '#d1d5db';
+            input.style.color = textColorDark;
+        }
+    });
+    
+    // Update stat cards
+    document.querySelectorAll('.stat-card').forEach(card => {
+        if (theme === 'dark') {
+            card.style.backgroundColor = '#1f2937';
+            card.style.borderColor = '#4b5563';
+            card.style.color = textColorLight;
+        } else {
+            card.style.backgroundColor = '#ffffff';
+            card.style.borderColor = '#e5e7eb';
+            card.style.color = textColorDark;
+        }
+    });
+    
+    // Update test cards
+    document.querySelectorAll('.test-card').forEach(card => {
+        if (theme === 'dark') {
+            card.style.backgroundColor = '#1f2937';
+            card.style.borderColor = '#4b5563';
+            card.style.color = textColorLight;
+        } else {
+            card.style.backgroundColor = '#ffffff';
+            card.style.borderColor = '#e5e7eb';
+            card.style.color = textColorDark;
+        }
+    });
+    
+    // Update subject sections
+    document.querySelectorAll('.subject-section').forEach(section => {
+        if (theme === 'dark') {
+            section.style.backgroundColor = '#1f2937';
+            section.style.borderColor = '#4b5563';
+            section.style.color = textColorLight;
+        } else {
+            section.style.backgroundColor = '#ffffff';
+            section.style.borderColor = '#e5e7eb';
+            section.style.color = textColorDark;
+        }
+    });
+    
+    // Update filters bar
+    document.querySelectorAll('.filters-bar').forEach(bar => {
+        if (theme === 'dark') {
+            bar.style.backgroundColor = '#1f2937';
+            bar.style.borderColor = '#4b5563';
+            bar.style.color = textColorLight;
+        } else {
+            bar.style.backgroundColor = '#ffffff';
+            bar.style.borderColor = '#e5e7eb';
+            bar.style.color = textColorDark;
+        }
+    });
+    
+    // Update buttons
+    document.querySelectorAll('button, .btn').forEach(btn => {
+        if (theme === 'dark') {
+            if (!btn.classList.contains('btn-primary') && !btn.classList.contains('btn-success') && !btn.classList.contains('btn-danger')) {
+                btn.style.backgroundColor = '#4b5563';
+                btn.style.color = textColorLight;
+            }
+        }
+        // Ensure text is readable
+        const bgColor = window.getComputedStyle(btn).backgroundColor;
+        if (bgColor.includes('rgb(17') || bgColor.includes('rgb(0') || bgColor.includes('#000') || bgColor.includes('#111')) {
+            btn.style.color = textColorLight;
+        }
+    });
+    
+    // Universal text color fix - catch everything else
+    document.querySelectorAll('div, section, article, li, td, th').forEach(el => {
+        if (el.textContent && el.textContent.trim().length > 0) {
+            if (theme === 'dark') {
+                el.style.color = textColorLight;
+            } else {
+                el.style.color = textColorDark;
+            }
+        }
+    });
+    
+    // Final pass: ensure all elements with text content have proper color
+    setTimeout(() => {
+        document.querySelectorAll('*').forEach(el => {
+            // Skip script and style tags
+            if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'META' || el.tagName === 'LINK' || el.tagName === 'TITLE') {
+                return;
+            }
+            
+            const computedStyle = window.getComputedStyle(el);
+            const hasText = el.childNodes.some(node => node.nodeType === 3 && node.textContent.trim());
+            
+            if (hasText) {
+                const currentColor = computedStyle.color;
+                if (theme === 'dark') {
+                    // If text is dark, make it light
+                    if (currentColor === 'rgb(0, 0, 0)' || currentColor === 'rgb(17, 24, 39)' || 
+                        currentColor.startsWith('rgb(0,') || currentColor.startsWith('rgb(1') ||
+                        !el.style.color) {
+                        el.style.color = textColorLight;
+                    }
+                } else {
+                    // If text is light, make it dark
+                    if (currentColor === 'rgb(243, 244, 246)' || currentColor === 'rgb(255, 255, 255)' ||
+                        currentColor.startsWith('rgb(24') || currentColor.startsWith('rgb(25')) {
+                        el.style.color = textColorDark;
+                    }
+                }
+            }
+        });
+    }, 50);
+}
+
+// Initialize theme on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const savedTheme = localStorage.getItem('selectedTheme') || 'light';
+    const themeSelector = document.getElementById('themeSelector');
+    if (themeSelector) {
+        themeSelector.value = savedTheme;
+    }
+    applyTheme(savedTheme);
+    
+    // Apply theme again after a delay to ensure all elements are rendered
+    setTimeout(() => {
+        updatePageColors(savedTheme);
+    }, 200);
+    
+
+});
+
+
+
+// ============================================
+// PERFORMANCE ANALYTICS QUICK FILTERS
+// ============================================
+
+document.querySelectorAll('.time-filter .filter-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.time-filter .filter-btn').forEach(b => {
+            b.classList.remove('active');
+        });
+        btn.classList.add('active');
+        
+        const period = btn.textContent;
+        console.log(`Performance chart updated for ${period}`);
+        // Update chart data based on selected period
+    });
+});
+
+// ============================================
+// DROPDOWN FILTERS IN MOCK TESTS
+// ============================================
+
+// Questions for different tests
+const testQuestions = {
+    test1: [
+        {
+            id: 1,
+            question: "What is the SI unit of force?",
+            options: ["Newton", "Joule", "Pascal", "Watt"],
+            correctAnswer: 0,
+            subject: "Physics"
+        },
+        {
+            id: 2,
+            question: "Which element has atomic number 6?",
+            options: ["Oxygen", "Carbon", "Nitrogen", "Boron"],
+            correctAnswer: 1,
+            subject: "Chemistry"
+        },
+        {
+            id: 3,
+            question: "What is the derivative of x²?",
+            options: ["x", "2x", "x²/2", "2x²"],
+            correctAnswer: 1,
+            subject: "Mathematics"
+        },
+        {
+            id: 4,
+            question: "Which is the powerhouse of the cell?",
+            options: ["Nucleus", "Mitochondria", "Ribosome", "Chloroplast"],
+            correctAnswer: 1,
+            subject: "Biology"
+        },
+        {
+            id: 5,
+            question: "What is the speed of light?",
+            options: ["3 × 10⁷ m/s", "3 × 10⁸ m/s", "3 × 10⁹ m/s", "3 × 10⁶ m/s"],
+            correctAnswer: 1,
+            subject: "Physics"
+        }
+    ],
+    test2: [
+        {
+            id: 1,
+            question: "What is Newton's second law?",
+            options: ["F = ma", "F = mv", "F = m/a", "F = a/m"],
+            correctAnswer: 0,
+            subject: "Physics"
+        },
+        {
+            id: 2,
+            question: "The force between two objects is proportional to?",
+            options: ["Distance", "1/Distance", "1/Distance²", "Distance²"],
+            correctAnswer: 2,
+            subject: "Physics"
+        },
+        {
+            id: 3,
+            question: "Work done is defined as?",
+            options: ["Force/Distance", "Force × Distance", "Force × Distance²", "Force/Distance²"],
+            correctAnswer: 1,
+            subject: "Physics"
+        },
+        {
+            id: 4,
+            question: "What is kinetic energy?",
+            options: ["mgh", "mv²", "½mv²", "½mv"],
+            correctAnswer: 2,
+            subject: "Physics"
+        },
+        {
+            id: 5,
+            question: "The impulse-momentum theorem states?",
+            options: ["F = ma", "FΔt = Δp", "Fv = E", "ma = mv"],
+            correctAnswer: 1,
+            subject: "Physics"
+        }
+    ],
+    test3: [
+        {
+            id: 1,
+            question: "What is the hybridization of carbon in alkanes?",
+            options: ["sp", "sp²", "sp³", "sp³d"],
+            correctAnswer: 2,
+            subject: "Chemistry"
+        },
+        {
+            id: 2,
+            question: "SN2 reaction is characterized by?",
+            options: ["1ary carbocation", "Inversion of config", "Retention", "Racemization"],
+            correctAnswer: 1,
+            subject: "Chemistry"
+        },
+        {
+            id: 3,
+            question: "What is the IUPAC name for CH₃CH₂CH₂CH₃?",
+            options: ["Butene", "Butane", "Propane", "Pentane"],
+            correctAnswer: 1,
+            subject: "Chemistry"
+        },
+        {
+            id: 4,
+            question: "Which undergoes SN1 reaction faster?",
+            options: ["Primary", "Secondary", "Tertiary", "All equal"],
+            correctAnswer: 2,
+            subject: "Chemistry"
+        },
+        {
+            id: 5,
+            question: "Markovnikov's rule applies to?",
+            options: ["Alkanes", "Alkenes", "Alkynes", "Aromatics"],
+            correctAnswer: 1,
+            subject: "Chemistry"
+        }
+    ],
+    test4: [
+        {
+            id: 1,
+            question: "∫ x dx = ?",
+            options: ["x²/2 + C", "x/2 + C", "2x + C", "x + C"],
+            correctAnswer: 0,
+            subject: "Mathematics"
+        },
+        {
+            id: 2,
+            question: "∫ sin(x) dx = ?",
+            options: ["cos(x) + C", "-cos(x) + C", "sin(x) + C", "tan(x) + C"],
+            correctAnswer: 1,
+            subject: "Mathematics"
+        },
+        {
+            id: 3,
+            question: "∫₀¹ x² dx = ?",
+            options: ["1/2", "1/3", "2/3", "1"],
+            correctAnswer: 1,
+            subject: "Mathematics"
+        },
+        {
+            id: 4,
+            question: "d/dx(x³) = ?",
+            options: ["3x", "3x²", "x²", "3x³"],
+            correctAnswer: 1,
+            subject: "Mathematics"
+        },
+        {
+            id: 5,
+            question: "∫ e^x dx = ?",
+            options: ["e^x + C", "xe^x + C", "e^(x+1) + C", "-e^x + C"],
+            correctAnswer: 0,
+            subject: "Mathematics"
+        }
+    ],
+    test5: [
+        {
+            id: 1,
+            question: "What is the main function of mitochondria?",
+            options: ["Photosynthesis", "Energy production", "Protein synthesis", "Storage"],
+            correctAnswer: 1,
+            subject: "Biology"
+        },
+        {
+            id: 2,
+            question: "The basic unit of life is?",
+            options: ["Organ", "Tissue", "Cell", "Molecule"],
+            correctAnswer: 2,
+            subject: "Biology"
+        },
+        {
+            id: 3,
+            question: "What does ATP stand for?",
+            options: ["Adenosine Triphosphate", "Adenine Triphosphate", "Amino Triphosphate", "None"],
+            correctAnswer: 0,
+            subject: "Biology"
+        },
+        {
+            id: 4,
+            question: "Which organelle is responsible for protein synthesis?",
+            options: ["Mitochondria", "Ribosome", "Golgi", "Lysosome"],
+            correctAnswer: 1,
+            subject: "Biology"
+        },
+        {
+            id: 5,
+            question: "The process of photosynthesis occurs in?",
+            options: ["Mitochondria", "Chloroplast", "Nucleus", "Ribosome"],
+            correctAnswer: 1,
+            subject: "Biology"
+        }
+    ],
+    test6: [
+        {
+            id: 1,
+            question: "What is the de Broglie wavelength equation?",
+            options: ["λ = h/p", "λ = p/h", "λ = hp", "λ = h²/p"],
+            correctAnswer: 0,
+            subject: "Physics"
+        },
+        {
+            id: 2,
+            question: "The Uncertainty Principle states?",
+            options: ["ΔxΔp ≥ h/4π", "ΔxΔp = 0", "ΔxΔp ≤ h", "ΔxΔp = h"],
+            correctAnswer: 0,
+            subject: "Physics"
+        },
+        {
+            id: 3,
+            question: "Which has dual nature?",
+            options: ["Electrons only", "Photons only", "Both electrons and photons", "Neither"],
+            correctAnswer: 2,
+            subject: "Physics"
+        },
+        {
+            id: 4,
+            question: "Planck's constant (h) value is?",
+            options: ["6.62 × 10⁻³⁴ J·s", "6.62 × 10⁻³⁴ eV·s", "3.14 × 10⁻³⁴ J·s", "2.2 × 10⁻³³ J·s"],
+            correctAnswer: 0,
+            subject: "Physics"
+        },
+        {
+            id: 5,
+            question: "The photoelectric effect was explained by?",
+            options: ["Newton", "Einstein", "Planck", "Bohr"],
+            correctAnswer: 1,
+            subject: "Physics"
+        }
+    ]
+};
+
+// Global test state
+let currentTest = null;
+let currentTestTitle = '';
+let currentQuestionIndex = 0;
+let testAnswers = {};
+let timeRemaining = 300; // 5 minutes in seconds
+let timerInterval = null;
+let testStartTime = null; // Track when test started
+let initialTimeRemaining = 300;
+
+// ============================================
+// TEST RESULT STORAGE & ANALYTICS
+// ============================================
+
+function saveTestResult(testId, correctCount, totalQuestions, percentage, subjectScores, testTitle) {
+    const testResults = JSON.parse(localStorage.getItem('testResults')) || [];
+    
+    const result = {
+        id: testId,
+        testTitle: testTitle,
+        correctCount: correctCount,
+        totalQuestions: totalQuestions,
+        percentage: percentage,
+        subjectScores: subjectScores,
+        timestamp: new Date().toISOString(),
+        dateFormatted: new Date().toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric' 
+        })
+    };
+    
+    testResults.push(result);
+    localStorage.setItem('testResults', JSON.stringify(testResults));
+    return result;
+}
+
+function getTestResults() {
+    return JSON.parse(localStorage.getItem('testResults')) || [];
+}
+
+function calculateDashboardStats() {
+    const testResults = getTestResults();
+    
+    if (testResults.length === 0) {
+        return {
+            totalTests: 0,
+            overallAccuracy: 0,
+            averageScore: 0,
+            subjectAccuracy: {
+                'Physics': 0,
+                'Chemistry': 0,
+                'Mathematics': 0,
+                'Biology': 0
+            },
+            recentTests: [],
+            performanceTrend: [],
+            allTests: []
+        };
+    }
+    
+    // Calculate overall accuracy
+    let totalCorrect = 0;
+    let totalQuestions = 0;
+    const subjectStats = {};
+    
+    testResults.forEach(result => {
+        totalCorrect += result.correctCount;
+        totalQuestions += result.totalQuestions;
+        
+        Object.keys(result.subjectScores).forEach(subject => {
+            if (!subjectStats[subject]) {
+                subjectStats[subject] = { correct: 0, total: 0 };
+            }
+            subjectStats[subject].correct += result.subjectScores[subject].correct;
+            subjectStats[subject].total += result.subjectScores[subject].total;
+        });
+    });
+    
+    const overallAccuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    
+    // Calculate subject accuracies
+    const subjectAccuracy = {};
+    Object.keys(subjectStats).forEach(subject => {
+        const stat = subjectStats[subject];
+        subjectAccuracy[subject] = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+    });
+    
+    // Set default values for missing subjects
+    ['Physics', 'Chemistry', 'Mathematics', 'Biology'].forEach(subject => {
+        if (!subjectAccuracy[subject]) {
+            subjectAccuracy[subject] = 0;
+        }
+    });
+    
+    // Get recent tests (last 3)
+    const recentTests = testResults.slice(-3).reverse();
+    
+    // Create performance trend data (last 7 tests)
+    const performanceTrendData = testResults.slice(-7).map(test => test.percentage);
+    
+    return {
+        totalTests: testResults.length,
+        overallAccuracy: overallAccuracy,
+        averageScore: totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0,
+        subjectAccuracy: subjectAccuracy,
+        recentTests: recentTests,
+        performanceTrend: performanceTrendData,
+        allTests: testResults
+    };
+}
+
+function updateDashboard() {
+    const stats = calculateDashboardStats();
+    
+    // Update stat cards
+    document.querySelector('.stat-card:nth-child(1) .stat-value').textContent = stats.overallAccuracy + '%';
+    document.querySelector('.stat-card:nth-child(1) .stat-change').textContent = 
+        stats.totalTests > 0 ? `${stats.totalTests} tests completed` : 'Take a test to get started';
+    
+    document.querySelector('.stat-card:nth-child(2) .stat-value').textContent = stats.totalTests;
+    document.querySelector('.stat-card:nth-child(2) .stat-change').textContent = 
+        stats.totalTests > 0 ? 'Great job! Keep going' : 'Start your first test now';
+    
+    // Update Study Progress
+    updateStudyProgress(stats.subjectAccuracy);
+    
+    // Update Recent Tests
+    updateRecentTests(stats.recentTests);
+    
+    // Update charts with real data
+    updatePerformanceChart(stats.performanceTrend);
+    updateSubjectChart(stats.subjectAccuracy);
+}
+
+function updateStudyProgress(subjectAccuracy) {
+    const progressItems = document.querySelectorAll('.progress-item');
+    const subjects = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+    
+    progressItems.forEach((item, index) => {
+        if (index < subjects.length) {
+            const subject = subjects[index];
+            const accuracy = subjectAccuracy[subject] || 0;
+            const progressPercent = item.querySelector('.progress-percent');
+            const progressFill = item.querySelector('.progress-fill');
+            
+            progressPercent.textContent = accuracy + '%';
+            progressFill.style.width = accuracy + '%';
+        }
+    });
+}
+
+function updateRecentTests(recentTests) {
+    const testItemsContainer = document.querySelector('#dashboard .card:last-child .card-body');
+    
+    if (recentTests.length === 0) {
+        testItemsContainer.innerHTML = `
+            <div style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                <p>No tests completed yet. Start a test to see results here!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    let html = '';
+    recentTests.forEach(test => {
+        const badgeClass = test.percentage >= 80 ? 'success' : test.percentage >= 60 ? 'warning' : 'info';
+        const badgeText = test.percentage >= 80 ? 'Excellent' : test.percentage >= 60 ? 'Good' : 'Needs Work';
+        
+        html += `
+            <div class="test-item">
+                <div class="test-info">
+                    <h4>${test.testTitle}</h4>
+                    <p class="test-meta">${test.dateFormatted}</p>
+                </div>
+                <div class="test-score">
+                    <span class="score">${test.correctCount}/${test.totalQuestions}</span>
+                    <span class="badge ${badgeClass}">${badgeText}</span>
+                </div>
+            </div>
+        `;
+    });
+    
+    testItemsContainer.innerHTML = html;
+}
+
+function updatePerformanceChart(performanceTrendData) {
+    if (!performanceChart) return;
+    
+    const labels = [];
+    for (let i = 1; i <= performanceTrendData.length; i++) {
+        labels.push(`Test ${i}`);
+    }
+    
+    performanceChart.data.labels = labels;
+    performanceChart.data.datasets[0].data = performanceTrendData;
+    performanceChart.update();
+}
+
+function updateSubjectChart(subjectAccuracy) {
+    if (!subjectChart) return;
+    
+    const subjects = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+    const accuracies = subjects.map(subject => subjectAccuracy[subject] || 0);
+    
+    subjectChart.data.datasets[0].data = accuracies;
+    subjectChart.update();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter functionality
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    const subjectFilter = document.getElementById('subjectFilter');
+    const selectedDifficultyBox = document.getElementById('selectedDifficultyBox');
+    const difficultyDisplay = document.getElementById('difficultyDisplay');
+    const testsGrid = document.getElementById('testsGrid');
+
+    function filterTests() {
+        const difficulty = difficultyFilter.value;
+        const subject = subjectFilter.value;
+        
+        // Show/hide difficulty box
+        if (difficulty) {
+            const difficultyText = difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
+            difficultyDisplay.textContent = difficultyText;
+            selectedDifficultyBox.style.display = 'block';
+        } else {
+            selectedDifficultyBox.style.display = 'none';
+        }
+        
+        // Filter test cards
+        document.querySelectorAll('.test-card').forEach(card => {
+            const cardDifficulty = card.dataset.difficulty;
+            const cardSubject = card.dataset.subject;
+            
+            let show = true;
+            
+            if (difficulty && cardDifficulty !== difficulty) {
+                show = false;
+            }
+            
+            if (subject && cardSubject && cardSubject !== subject) {
+                show = false;
+            }
+            
+            card.style.display = show ? 'block' : 'none';
+        });
+    }
+
+    if (difficultyFilter) {
+        difficultyFilter.addEventListener('change', filterTests);
+    }
+    if (subjectFilter) {
+        subjectFilter.addEventListener('change', filterTests);
+    }
+
+    // Start test functionality
+    document.querySelectorAll('.start-test-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const testId = this.dataset.testId;
+            startTest(testId);
+        });
+    });
+
+    function startTest(testId) {
+        currentTest = testId;
+        currentQuestionIndex = 0;
+        testAnswers = {};
+        timeRemaining = 300;
+        initialTimeRemaining = 300;
+        testStartTime = Date.now(); // Record when test started
+        
+        // Hide mock-tests page, show test-interface
+        document.getElementById('mock-tests').classList.remove('active');
+        document.getElementById('test-interface').classList.add('active');
+        
+        // Update test title
+        const testCard = document.querySelector(`[data-test-id="${testId}"]`).closest('.test-card');
+        const testTitle = testCard.querySelector('h3').textContent;
+        const testDifficulty = testCard.querySelector('.difficulty-badge').textContent;
+        currentTestTitle = testTitle;
+        
+        
+        document.getElementById('testTitle').textContent = testTitle;
+        document.getElementById('testMeta').textContent = `Difficulty: ${testDifficulty}`;
+        
+        // Render first question
+        renderQuestion();
+        
+        // Start timer
+        startTimer();
+    }
+
+    function renderQuestion() {
+        const questions = testQuestions[currentTest];
+        const question = questions[currentQuestionIndex];
+        const container = document.getElementById('questionContainer');
+        
+        let html = `
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--gray-900); margin-bottom: 1.5rem; font-size: 1.25rem;">
+                    Question ${currentQuestionIndex + 1} of ${questions.length}
+                </h3>
+                <p style="color: var(--gray-800); font-size: 1.1rem; margin-bottom: 2rem; font-weight: 500;">
+                    ${question.question}
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+        `;
+        
+        question.options.forEach((option, index) => {
+            const isSelected = testAnswers[currentQuestionIndex] === index;
+            html += `
+                <label style="display: flex; align-items: center; padding: 1rem; border: 2px solid ${isSelected ? 'var(--primary)' : 'var(--gray-200)'}; border-radius: 0.75rem; cursor: pointer; background: ${isSelected ? 'rgba(99, 102, 241, 0.05)' : 'white'}; transition: var(--transition);">
+                    <input type="radio" name="answer" value="${index}" ${isSelected ? 'checked' : ''} style="width: 20px; height: 20px; margin-right: 1rem; cursor: pointer;">
+                    <span style="color: var(--gray-800); font-weight: 500;">${option}</span>
+                </label>
+            `;
+        });
+        
+        html += `
+                </div>
+            </div>
+        `;
+        
+        container.innerHTML = html;
+        
+        // Add event listeners to radio buttons
+        document.querySelectorAll('input[name="answer"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                testAnswers[currentQuestionIndex] = parseInt(e.target.value);
+                renderQuestion();
+            });
+        });
+        
+        // Update question navigation
+        updateQuestionNav(questions.length);
+    }
+
+    function updateQuestionNav(totalQuestions) {
+        const navContainer = document.getElementById('questionNav');
+        let html = '';
+        
+        for (let i = 0; i < totalQuestions; i++) {
+            const isAnswered = testAnswers[i] !== undefined;
+            const isCurrent = i === currentQuestionIndex;
+            
+            html += `
+                <button 
+                    style="
+                        width: 40px; 
+                        height: 40px; 
+                        border-radius: 0.5rem; 
+                        border: 2px solid ${isCurrent ? 'var(--primary)' : 'var(--gray-300)'}; 
+                        background: ${isCurrent ? 'var(--primary)' : isAnswered ? 'var(--success)' : 'white'}; 
+                        color: ${isCurrent || isAnswered ? 'white' : 'var(--gray-700)'}; 
+                        cursor: pointer; 
+                        font-weight: 600;
+                        transition: var(--transition);
+                    "
+                    onclick="jumpToQuestion(${i})"
+                    title="${isAnswered ? 'Answered' : 'Not answered'}"
+                >
+                    ${i + 1}
+                </button>
+            `;
+        }
+        
+        navContainer.innerHTML = html;
+    }
+
+    function startTimer() {
+        const timerDisplay = document.getElementById('timer');
+        
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            // Color change when time is running out
+            if (timeRemaining <= 60) {
+                timerDisplay.style.color = 'var(--danger)';
+            }
+            
+            // Auto-submit when time is up
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            }
+        }, 1000);
+    }
+
+    window.jumpToQuestion = function(index) {
+        currentQuestionIndex = index;
+        renderQuestion();
+    };
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderQuestion();
+        }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+        const totalQuestions = testQuestions[currentTest].length;
+        if (currentQuestionIndex < totalQuestions - 1) {
+            currentQuestionIndex++;
+            renderQuestion();
+        }
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        submitTest();
+    });
+    
+    document.getElementById('cancelBtn').addEventListener('click', () => {
+        if (confirm('Are you sure you want to cancel the test?')) {
+            clearInterval(timerInterval);
+            document.getElementById('test-interface').classList.remove('active');
+            document.getElementById('mock-tests').classList.add('active');
+        }
+    });
+
+    function submitTest() {
+        clearInterval(timerInterval);
+        
+        // Calculate time taken
+        const timeTaken = Math.round((initialTimeRemaining - timeRemaining) / 60);
+        const minutes = Math.floor((initialTimeRemaining - timeRemaining) / 60);
+        const seconds = (initialTimeRemaining - timeRemaining) % 60;
+        
+        const questions = testQuestions[currentTest];
+        let correctCount = 0;
+        const subjectScores = {
+            'Physics': { correct: 0, total: 0 },
+            'Chemistry': { correct: 0, total: 0 },
+            'Mathematics': { correct: 0, total: 0 },
+            'Biology': { correct: 0, total: 0 }
+        };
+        
+        questions.forEach((question, index) => {
+            const isCorrect = testAnswers[index] === question.correctAnswer;
+            if (isCorrect) {
+                correctCount++;
+            }
+            
+            // Track subject-wise scores
+            const subject = question.subject;
+            if (subjectScores[subject]) {
+                subjectScores[subject].total++;
+                if (isCorrect) {
+                    subjectScores[subject].correct++;
+                }
+            }
+        });
+        
+        const percentage = Math.round((correctCount / questions.length) * 100);
+        
+        // Save test result
+        saveTestResult(currentTest, correctCount, questions.length, percentage, subjectScores, currentTestTitle);
+        
+        // Update dashboard immediately
+        setTimeout(() => {
+            updateDashboard();
+        }, 500);
+        
+        const resultHtml = `
+            <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 2.5rem; border-radius: 1rem; text-align: center; margin-bottom: 2rem; box-shadow: var(--shadow-lg);">
+                <h2 style="margin-bottom: 1.5rem; font-size: 2rem;">🎉 Test Completed!</h2>
+                
+                <div style="background: rgba(255,255,255,0.15); padding: 2rem; border-radius: 0.75rem; margin-bottom: 2rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                        <div>
+                            <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">${correctCount}/${questions.length}</div>
+                            <div style="font-size: 0.95rem; opacity: 0.9;">Correct Answers</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">${percentage}%</div>
+                            <div style="font-size: 0.95rem; opacity: 0.9;">Accuracy Score</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(0,0,0,0.1); padding: 1rem; border-radius: 0.5rem; margin-bottom: 2rem;">
+                        <div style="font-size: 1rem; font-weight: 600;">⏱️ Time Taken</div>
+                        <div style="font-size: 1.5rem; margin-top: 0.5rem;">${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} minutes</div>
+                    </div>
+                </div>
+                
+                <div style="background: white; color: var(--gray-900); padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem;">
+                    <p style="margin: 0; font-weight: 600; font-size: 1.05rem;">
+                        ${percentage >= 80 ? '🌟 Excellent Performance! Keep it up!' : 
+                          percentage >= 60 ? '👍 Good Job! Keep practicing!' : 
+                          '📚 Keep Learning! Practice more tests.'}
+                    </p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem; text-align: left;">
+                    <h4 style="margin: 0 0 1rem 0; font-size: 1.1rem;">📊 Subject-wise Scores:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+        `;
+        
+        Object.keys(subjectScores).forEach(subject => {
+            const scores = subjectScores[subject];
+            if (scores.total > 0) {
+                const subjectPercentage = Math.round((scores.correct / scores.total) * 100);
+                resultHtml += `
+                    <div style="background: rgba(255,255,255,0.15); padding: 1rem; border-radius: 0.5rem;">
+                        <p style="margin: 0 0 0.5rem 0; font-weight: 600;">${subject}</p>
+                        <p style="margin: 0; font-size: 1.25rem; font-weight: 700;">${scores.correct}/${scores.total} (${subjectPercentage}%)</p>
+                    </div>
+                `;
+            }
+        });
+        
+        resultHtml += `
+                    </div>
+                </div>
+                <button 
+                    style="
+                        padding: 0.75rem 2rem; 
+                        background: var(--gray-900); 
+                        color: white; 
+                        border: none; 
+                        border-radius: 0.5rem; 
+                        cursor: pointer; 
+                        font-weight: 600;
+                        transition: var(--transition);
+                    "
+                    onclick="backToMockTests()"
+                >
+                    Back to Tests
+                </button>
+            </div>
+        `;
+        
+        document.getElementById('questionContainer').innerHTML = resultHtml;
+        document.getElementById('questionNav').innerHTML = '';
+        document.getElementById('prevBtn').style.display = 'none';
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('submitBtn').style.display = 'none';
+        document.getElementById('cancelBtn').style.display = 'none';
+    }
+});
+
+window.backToMockTests = function() {
+    document.getElementById('test-interface').classList.remove('active');
+    document.getElementById('mock-tests').classList.add('active');
+    document.getElementById('prevBtn').style.display = 'block';
+    document.getElementById('nextBtn').style.display = 'block';
+    document.getElementById('submitBtn').style.display = 'block';
+    document.getElementById('cancelBtn').style.display = 'block';
+};
+
+// ============================================
+// NOTES CONTENT DATABASE
+// ============================================
+
+const notesDatabase = {
+    // Physics Notes
+    'Chapter 1: Motion and Forces': {
+        subject: 'Physics',
+        content: `
+            <h3>Chapter 1: Motion and Forces</h3>
+            
+            <h4>1.1 Introduction to Motion</h4>
+            <p>Motion is the change in position of an object with respect to a reference frame. There are three types of motion:</p>
+            <ul>
+                <li><strong>Translational Motion:</strong> Movement from one place to another</li>
+                <li><strong>Rotational Motion:</strong> Spinning around an axis</li>
+                <li><strong>Vibratory Motion:</strong> Back and forth oscillations</li>
+            </ul>
+            
+            <h4>1.2 Distance and Displacement</h4>
+            <p><strong>Distance:</strong> Total length of path traveled (scalar quantity)</p>
+            <p><strong>Displacement:</strong> Shortest distance between initial and final position (vector quantity)</p>
+            
+            <h4>1.3 Speed and Velocity</h4>
+            <p><strong>Speed:</strong> Rate of change of distance (scalar) = Distance / Time</p>
+            <p><strong>Velocity:</strong> Rate of change of displacement (vector) = Displacement / Time</p>
+            
+            <h4>1.4 Acceleration</h4>
+            <p>Rate of change of velocity = (v - u) / t</p>
+            <p><strong>Types:</strong> Positive (increasing), Negative (decreasing), Zero (constant motion)</p>
+            
+            <h4>1.5 Newton's Laws of Motion</h4>
+            <p><strong>First Law:</strong> An object at rest stays at rest unless acted upon by force</p>
+            <p><strong>Second Law:</strong> F = ma (Force equals mass times acceleration)</p>
+            <p><strong>Third Law:</strong> Every action has an equal and opposite reaction</p>
+            
+            <h4>1.6 Types of Forces</h4>
+            <ul>
+                <li>Gravitational Force</li>
+                <li>Frictional Force</li>
+                <li>Normal Force</li>
+                <li>Tension</li>
+                <li>Applied Force</li>
+            </ul>
+        `
+    },
+    'Chapter 2: Energy and Work': {
+        subject: 'Physics',
+        content: `
+            <h3>Chapter 2: Energy and Work</h3>
+            
+            <h4>2.1 Work</h4>
+            <p><strong>Definition:</strong> Work is done when a force causes displacement</p>
+            <p><strong>Formula:</strong> W = F × d × cos(θ)</p>
+            <p><strong>Unit:</strong> Joule (J)</p>
+            
+            <h4>2.2 Energy</h4>
+            <p>Energy is the capacity to do work. Two main types:</p>
+            <ul>
+                <li><strong>Kinetic Energy:</strong> KE = ½mv² (energy of motion)</li>
+                <li><strong>Potential Energy:</strong> PE = mgh (energy of position)</li>
+            </ul>
+            
+            <h4>2.3 Work-Energy Theorem</h4>
+            <p>Work done by net force = Change in kinetic energy</p>
+            <p>W = ΔKE = KEfinal - KEinitial</p>
+            
+            <h4>2.4 Conservation of Energy</h4>
+            <p>Total mechanical energy remains constant in absence of external forces</p>
+            <p>E = KE + PE = constant</p>
+            
+            <h4>2.5 Power</h4>
+            <p><strong>Definition:</strong> Rate of doing work</p>
+            <p><strong>Formula:</strong> P = W/t</p>
+            <p><strong>Unit:</strong> Watt (W)</p>
+        `
+    },
+    'Chapter 3: Waves and Oscillations': {
+        subject: 'Physics',
+        content: `
+            <h3>Chapter 3: Waves and Oscillations</h3>
+            
+            <h4>3.1 Oscillatory Motion</h4>
+            <p>Motion that repeats itself in equal intervals of time.</p>
+            <p><strong>Terms:</strong></p>
+            <ul>
+                <li>Amplitude (A): Maximum displacement from equilibrium</li>
+                <li>Period (T): Time for one complete oscillation</li>
+                <li>Frequency (f): Number of oscillations per second</li>
+                <li>Phase: Position in oscillation cycle</li>
+            </ul>
+            
+            <h4>3.2 Simple Harmonic Motion (SHM)</h4>
+            <p>Motion where acceleration is directly proportional to displacement and opposite in direction</p>
+            <p>a = -ω²x</p>
+            <p><strong>Examples:</strong> Pendulum, mass-spring system</p>
+            
+            <h4>3.3 Wave Properties</h4>
+            <p><strong>Wavelength (λ):</strong> Distance between consecutive crests/troughs</p>
+            <p><strong>Frequency (f):</strong> Number of waves passing per second</p>
+            <p><strong>Wave Speed:</strong> v = fλ</p>
+            
+            <h4>3.4 Types of Waves</h4>
+            <ul>
+                <li>Transverse Waves: Oscillation perpendicular to wave motion (light)</li>
+                <li>Longitudinal Waves: Oscillation parallel to wave motion (sound)</li>
+            </ul>
+            
+            <h4>3.5 Wave Phenomena</h4>
+            <ul>
+                <li>Reflection: Bouncing off surface</li>
+                <li>Refraction: Bending when entering new medium</li>
+                <li>Diffraction: Spreading through gaps</li>
+                <li>Interference: Superposition of waves</li>
+            </ul>
+        `
+    },
+    'Chapter 1: Atomic Structure': {
+        subject: 'Chemistry',
+        content: `
+            <h3>Chapter 1: Atomic Structure</h3>
+            
+            <h4>1.1 Subatomic Particles</h4>
+            <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="background: var(--gray-100); border: 1px solid var(--gray-300);">
+                    <th style="padding: 0.75rem; border: 1px solid var(--gray-300);">Particle</th>
+                    <th style="padding: 0.75rem; border: 1px solid var(--gray-300);">Charge</th>
+                    <th style="padding: 0.75rem; border: 1px solid var(--gray-300);">Mass</th>
+                    <th style="padding: 0.75rem; border: 1px solid var(--gray-300);">Location</th>
+                </tr>
+                <tr style="border: 1px solid var(--gray-300);">
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">Proton</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">+1</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">1 amu</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">Nucleus</td>
+                </tr>
+                <tr style="border: 1px solid var(--gray-300);">
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">Neutron</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">0</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">1 amu</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">Nucleus</td>
+                </tr>
+                <tr style="border: 1px solid var(--gray-300);">
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">Electron</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">-1</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">1/1840 amu</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-300);">Orbitals</td>
+                </tr>
+            </table>
+            
+            <h4>1.2 Atomic Models</h4>
+            <ul>
+                <li><strong>Dalton's Model:</strong> Atoms are indivisible particles</li>
+                <li><strong>Thomson's Model:</strong> Plum pudding model</li>
+                <li><strong>Rutherford's Model:</strong> Nucleus with electrons orbiting</li>
+                <li><strong>Bohr's Model:</strong> Quantized energy levels</li>
+                <li><strong>Quantum Mechanical Model:</strong> Orbitals based on probability</li>
+            </ul>
+            
+            <h4>1.3 Electron Configuration</h4>
+            <p><strong>Aufbau Principle:</strong> Electrons fill lowest energy orbitals first</p>
+            <p><strong>Hund's Rule:</strong> Single electrons first, then pairing</p>
+            <p><strong>Pauli Exclusion:</strong> No two electrons same quantum numbers</p>
+        `
+    },
+    'Chapter 2: Chemical Bonding': {
+        subject: 'Chemistry',
+        content: `
+            <h3>Chapter 2: Chemical Bonding</h3>
+            
+            <h4>2.1 Covalent Bond</h4>
+            <p>Sharing of electron pairs between atoms</p>
+            <ul>
+                <li><strong>Non-polar:</strong> Equal sharing (Cl-Cl)</li>
+                <li><strong>Polar:</strong> Unequal sharing (H-Cl)</li>
+            </ul>
+            
+            <h4>2.2 Ionic Bond</h4>
+            <p>Electrostatic attraction between cations and anions</p>
+            <p><strong>Example:</strong> NaCl (Na⁺ and Cl⁻)</p>
+            
+            <h4>2.3 Metallic Bond</h4>
+            <p>Bonding in metals with delocalized electrons</p>
+            <p><strong>Properties:</strong> Conductivity, malleability, ductility</p>
+            
+            <h4>2.4 Hybridization</h4>
+            <p>Mixing of atomic orbitals to form hybrid orbitals</p>
+            <ul>
+                <li>sp: Linear geometry</li>
+                <li>sp²: Trigonal planar</li>
+                <li>sp³: Tetrahedral</li>
+                <li>sp³d: Trigonal bipyramidal</li>
+                <li>sp³d²: Octahedral</li>
+            </ul>
+            
+            <h4>2.5 Intermolecular Forces</h4>
+            <ul>
+                <li><strong>Van der Waals Forces:</strong> Weak London dispersion</li>
+                <li><strong>Dipole-Dipole:</strong> Between polar molecules</li>
+                <li><strong>Hydrogen Bonding:</strong> Between H and N, O, F</li>
+            </ul>
+        `
+    },
+    'Chapter 1: Algebra Basics': {
+        subject: 'Mathematics',
+        content: `
+            <h3>Chapter 1: Algebra Basics</h3>
+            
+            <h4>1.1 Linear Equations</h4>
+            <p><strong>Standard Form:</strong> ax + b = c</p>
+            <p><strong>Solution:</strong> x = (c - b) / a</p>
+            
+            <h4>1.2 Quadratic Equations</h4>
+            <p><strong>Standard Form:</strong> ax² + bx + c = 0</p>
+            <p><strong>Quadratic Formula:</strong> x = [-b ± √(b² - 4ac)] / 2a</p>
+            <p><strong>Discriminant (Δ):</strong> b² - 4ac</p>
+            <ul>
+                <li>Δ > 0: Two distinct real roots</li>
+                <li>Δ = 0: One repeated real root</li>
+                <li>Δ < 0: No real roots (complex roots)</li>
+            </ul>
+            
+            <h4>1.3 Polynomials</h4>
+            <p><strong>Definition:</strong> Expression with multiple terms and non-negative integer powers</p>
+            <p><strong>Degree:</strong> Highest power of variable</p>
+            
+            <h4>1.4 Laws of Exponents</h4>
+            <ul>
+                <li>aᵐ × aⁿ = aᵐ⁺ⁿ</li>
+                <li>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</li>
+                <li>(aᵐ)ⁿ = aᵐⁿ</li>
+                <li>(ab)ⁿ = aⁿbⁿ</li>
+            </ul>
+            
+            <h4>1.5 Logarithms</h4>
+            <p><strong>Definition:</strong> logₐ(x) = y means aʸ = x</p>
+            <p><strong>Common Logarithm:</strong> log₁₀(x) or log(x)</p>
+            <p><strong>Natural Logarithm:</strong> logₑ(x) or ln(x)</p>
+            <p><strong>Properties:</strong></p>
+            <ul>
+                <li>log(xy) = log(x) + log(y)</li>
+                <li>log(x/y) = log(x) - log(y)</li>
+                <li>log(xⁿ) = n·log(x)</li>
+            </ul>
+        `
+    },
+    'Chapter 2: Calculus - Limits': {
+        subject: 'Mathematics',
+        content: `
+            <h3>Chapter 2: Calculus - Limits</h3>
+            
+            <h4>2.1 Concept of Limits</h4>
+            <p><strong>Definition:</strong> The value that a function approaches as the input approaches some value</p>
+            <p>lim(x→a) f(x) = L</p>
+            
+            <h4>2.2 Limit Laws</h4>
+            <ul>
+                <li>lim(x→a) [f(x) + g(x)] = lim(x→a) f(x) + lim(x→a) g(x)</li>
+                <li>lim(x→a) [f(x) × g(x)] = lim(x→a) f(x) × lim(x→a) g(x)</li>
+                <li>lim(x→a) [f(x) / g(x)] = lim(x→a) f(x) / lim(x→a) g(x)</li>
+            </ul>
+            
+            <h4>2.3 Continuity</h4>
+            <p>A function is continuous at point 'a' if:</p>
+            <ul>
+                <li>f(a) is defined</li>
+                <li>lim(x→a) f(x) exists</li>
+                <li>lim(x→a) f(x) = f(a)</li>
+            </ul>
+            
+            <h4>2.4 Derivatives</h4>
+            <p><strong>Definition:</strong> f'(x) = lim(h→0) [f(x+h) - f(x)] / h</p>
+            <p>Derivative represents instantaneous rate of change</p>
+            
+            <h4>2.5 Derivative Rules</h4>
+            <ul>
+                <li><strong>Power Rule:</strong> d/dx(xⁿ) = nxⁿ⁻¹</li>
+                <li><strong>Product Rule:</strong> d/dx[f(x)g(x)] = f'(x)g(x) + f(x)g'(x)</li>
+                <li><strong>Quotient Rule:</strong> d/dx[f/g] = [f'g - fg'] / g²</li>
+                <li><strong>Chain Rule:</strong> d/dx[f(g(x))] = f'(g(x)) × g'(x)</li>
+            </ul>
+        `
+    },
+    'Chapter 1: Cell Biology': {
+        subject: 'Biology',
+        content: `
+            <h3>Chapter 1: Cell Biology</h3>
+            
+            <h4>1.1 What is a Cell?</h4>
+            <p>A cell is the basic unit of life. All living organisms are made up of cells.</p>
+            <p><strong>Cell Theory:</strong></p>
+            <ul>
+                <li>All living things are made of cells</li>
+                <li>The cell is the basic unit of life</li>
+                <li>All cells come from pre-existing cells</li>
+            </ul>
+            
+            <h4>1.2 Types of Cells</h4>
+            <ul>
+                <li><strong>Prokaryotic:</strong> No nucleus (bacteria, archaea)</li>
+                <li><strong>Eukaryotic:</strong> Has nucleus (animals, plants, fungi)</li>
+            </ul>
+            
+            <h4>1.3 Plant Cell Organelles</h4>
+            <ul>
+                <li><strong>Nucleus:</strong> Contains DNA, controls cell activities</li>
+                <li><strong>Chloroplast:</strong> Photosynthesis</li>
+                <li><strong>Cell Wall:</strong> Structural support</li>
+                <li><strong>Vacuole:</strong> Storage</li>
+                <li><strong>Mitochondria:</strong> Energy production</li>
+            </ul>
+            
+            <h4>1.4 Animal Cell Organelles</h4>
+            <ul>
+                <li><strong>Ribosome:</strong> Protein synthesis</li>
+                <li><strong>Endoplasmic Reticulum:</strong> Protein and lipid synthesis</li>
+                <li><strong>Golgi Apparatus:</strong> Protein modification and transport</li>
+                <li><strong>Lysosome:</strong> Waste digestion</li>
+                <li><strong>Centriole:</strong> Cell division</li>
+            </ul>
+            
+            <h4>1.5 Cell Membrane</h4>
+            <p><strong>Structure:</strong> Phospholipid bilayer with embedded proteins</p>
+            <p><strong>Functions:</strong> Protection, selective permeability, communication</p>
+        `
+    },
+    'Chapter 2: Genetics and Evolution': {
+        subject: 'Biology',
+        content: `
+            <h3>Chapter 2: Genetics and Evolution</h3>
+            
+            <h4>2.1 DNA Structure</h4>
+            <p><strong>Components:</strong></p>
+            <ul>
+                <li>Deoxyribose sugar</li>
+                <li>Phosphate group</li>
+                <li>Nitrogenous bases (A, T, G, C)</li>
+            </ul>
+            <p><strong>Watson-Crick Model:</strong> Double helix structure</p>
+            
+            <h4>2.2 DNA Replication</h4>
+            <p><strong>Process:</strong> Semi-conservative replication</p>
+            <p><strong>Enzyme:</strong> DNA polymerase</p>
+            <p><strong>Result:</strong> Two identical DNA molecules</p>
+            
+            <h4>2.3 Mendelian Genetics</h4>
+            <p><strong>Law of Segregation:</strong> Alleles separate during gamete formation</p>
+            <p><strong>Law of Independent Assortment:</strong> Different traits assort independently</p>
+            <p><strong>Punnett Square:</strong> Tool to predict offspring genotypes</p>
+            
+            <h4>2.4 Evolution</h4>
+            <p><strong>Darwin's Theory:</strong> Natural selection drives evolution</p>
+            <p><strong>Evidence:</strong> Fossils, homologous structures, vestigial organs</p>
+            <p><strong>Mechanisms:</strong></p>
+            <ul>
+                <li>Variation in population</li>
+                <li>Survival of fittest</li>
+                <li>Reproductive success</li>
+                <li>Accumulation of traits</li>
+            </ul>
+        `
+    }
+};
+
+// Show notes viewer and populate with content
+function openNote(chapterTitle, subject) {
+    const noteData = notesDatabase[chapterTitle];
+    
+    if (!noteData) {
+        alert('Note content not available');
+        return;
+    }
+    
+    document.getElementById('noteTitle').textContent = chapterTitle;
+    document.getElementById('noteSubject').textContent = '📚 ' + subject;
+    document.getElementById('noteContent').innerHTML = noteData.content;
+    
+    // Switch to notes-viewer page
+    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.getElementById('notes-viewer').classList.add('active');
+    
+    // Update nav item
+    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+}
+
+// Download note as PDF
+function downloadNotePDF() {
+    const title = document.getElementById('noteTitle').textContent;
+    const subject = document.getElementById('noteSubject').textContent;
+    const content = document.getElementById('noteContent').innerHTML;
+    
+    // Create element to convert to PDF
+    const element = document.createElement('div');
+    element.style.padding = '20px';
+    element.style.fontFamily = 'Arial, sans-serif';
+    element.innerHTML = `
+        <h1 style="color: #1f46b1; margin-bottom: 10px;">${title}</h1>
+        <p style="color: #666; margin-bottom: 20px;"><strong>${subject}</strong></p>
+        <hr style="margin-bottom: 20px;">
+        <div style="line-height: 1.6; color: #333;">
+            ${content}
+        </div>
+    `;
+    
+    // PDF options
+    const opt = {
+        margin: 10,
+        filename: `${title.replace(/:/g, '-')}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+    };
+    
+    // Generate and download PDF
+    html2pdf().set(opt).from(element).save();
+}
+
+// ============================================
+// NOTES VIEWER FUNCTIONALITY
+// ============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Back to Notes button
+    const backToNotesBtn = document.getElementById('backToNotesBtn');
+    if (backToNotesBtn) {
+        backToNotesBtn.addEventListener('click', () => {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('notes').classList.add('active');
+        });
+    }
+    
+
+});
+
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+        // Smooth page transition
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => {
+            if (page.classList.contains('active')) {
+                page.style.animation = 'fadeOut 0.2s ease-out';
+                setTimeout(() => {
+                    page.classList.remove('active');
+                }, 150);
+            }
+        });
+    });
+});
+
+// ============================================
+// ANIMATIONS PERFORMANCE
+// ============================================
+
+// Use IntersectionObserver for lazy loading animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animation = 'fadeInCards 0.5s ease-out forwards';
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+});
+
+console.log('✅ EduVerse Dashboard Loaded Successfully!');
+
+// ============================================
+// PDF HIERARCHY MANAGEMENT SYSTEM
+// ============================================
+
+const pdfHierarchyData = {
+    streams: [
+        {
+            name: 'PCM',
+            icon: 'fa-flask',
+            color: '#6366f1',
+            subjects: [
+                {
+                    name: 'Physics',
+                    chapters: [
+                        { name: 'Chapter 1: Motion & Forces', size: '2.4 MB' },
+                        { name: 'Chapter 2: Energy & Work', size: '3.1 MB' },
+                        { name: 'Chapter 3: Waves', size: '2.8 MB' },
+                        { name: 'Chapter 4: Electromagnetism', size: '3.3 MB' },
+                        { name: 'Chapter 5: Optics', size: '2.7 MB' }
+                    ]
+                },
+                {
+                    name: 'Chemistry',
+                    chapters: [
+                        { name: 'Chapter 1: Structure of Atom', size: '2.2 MB' },
+                        { name: 'Chapter 2: Chemical Bonding', size: '3.5 MB' },
+                        { name: 'Chapter 3: States of Matter', size: '2.9 MB' },
+                        { name: 'Chapter 4: Thermodynamics', size: '3.1 MB' },
+                        { name: 'Chapter 5: Organic Chemistry', size: '4.2 MB' }
+                    ]
+                },
+                {
+                    name: 'Mathematics',
+                    chapters: [
+                        { name: 'Chapter 1: Algebra Basics', size: '1.9 MB' },
+                        { name: 'Chapter 2: Calculus Intro', size: '3.2 MB' },
+                        { name: 'Chapter 3: Functions', size: '2.6 MB' },
+                        { name: 'Chapter 4: Integration', size: '3.5 MB' },
+                        { name: 'Chapter 5: Trigonometry', size: '2.8 MB' }
+                    ]
+                }
+            ]
+        },
+        {
+            name: 'PCB',
+            icon: 'fa-dna',
+            color: '#8b5cf6',
+            subjects: [
+                {
+                    name: 'Physics',
+                    chapters: [
+                        { name: 'Chapter 1: Mechanics Essentials', size: '2.9 MB' },
+                        { name: 'Chapter 2: Properties of Matter', size: '3.3 MB' },
+                        { name: 'Chapter 3: Waves & Oscillations', size: '3.1 MB' },
+                        { name: 'Chapter 4: Thermal Physics', size: '2.8 MB' }
+                    ]
+                },
+                {
+                    name: 'Chemistry',
+                    chapters: [
+                        { name: 'Chapter 1: Physical Chemistry', size: '3.6 MB' },
+                        { name: 'Chapter 2: Inorganic Chemistry', size: '3.8 MB' },
+                        { name: 'Chapter 3: Organic Chemistry', size: '4.5 MB' },
+                        { name: 'Chapter 4: Analytical Chemistry', size: '3.3 MB' }
+                    ]
+                },
+                {
+                    name: 'Biology',
+                    chapters: [
+                        { name: 'Chapter 1: Cell Biology', size: '3.2 MB' },
+                        { name: 'Chapter 2: Biochemistry', size: '3.4 MB' },
+                        { name: 'Chapter 3: Genetics', size: '3.5 MB' },
+                        { name: 'Chapter 4: Ecology', size: '3.2 MB' }
+                    ]
+                }
+            ]
+        },
+        {
+            name: 'BCS',
+            icon: 'fa-laptop',
+            color: '#ec4899',
+            subjects: [
+                {
+                    name: 'Data Structures',
+                    chapters: [
+                        { name: 'Chapter 1: Arrays & Linked Lists', size: '2.5 MB' },
+                        { name: 'Chapter 2: Stacks & Queues', size: '2.3 MB' },
+                        { name: 'Chapter 3: Trees & Graphs', size: '3.4 MB' }
+                    ]
+                },
+                {
+                    name: 'Algorithms',
+                    chapters: [
+                        { name: 'Chapter 1: Sorting Algorithms', size: '3.1 MB' },
+                        { name: 'Chapter 2: Searching Techniques', size: '2.6 MB' },
+                        { name: 'Chapter 3: Dynamic Programming', size: '3.8 MB' }
+                    ]
+                },
+                {
+                    name: 'Database Management',
+                    chapters: [
+                        { name: 'Chapter 1: Database Concepts', size: '2.8 MB' },
+                        { name: 'Chapter 2: SQL Basics', size: '3.5 MB' },
+                        { name: 'Chapter 3: Normalization', size: '2.9 MB' }
+                    ]
+                },
+                {
+                    name: 'Web Development',
+                    chapters: [
+                        { name: 'Chapter 1: HTML & CSS', size: '2.7 MB' },
+                        { name: 'Chapter 2: JavaScript', size: '3.9 MB' },
+                        { name: 'Chapter 3: Web Frameworks', size: '4.1 MB' }
+                    ]
+                }
+            ]
+        },
+        {
+            name: 'BSC',
+            icon: 'fa-microscope',
+            color: '#10b981',
+            subjects: [
+                {
+                    name: 'Physics',
+                    chapters: [
+                        { name: 'Chapter 1: Classical Mechanics', size: '3.2 MB' },
+                        { name: 'Chapter 2: Thermodynamics', size: '3.0 MB' },
+                        { name: 'Chapter 3: Electromagnetism', size: '3.6 MB' },
+                        { name: 'Chapter 4: Modern Physics', size: '3.4 MB' }
+                    ]
+                },
+                {
+                    name: 'Chemistry',
+                    chapters: [
+                        { name: 'Chapter 1: Atomic Structure', size: '3.3 MB' },
+                        { name: 'Chapter 2: Quantum Chemistry', size: '4.1 MB' },
+                        { name: 'Chapter 3: Coordination Chemistry', size: '3.5 MB' },
+                        { name: 'Chapter 4: Spectroscopy', size: '3.7 MB' }
+                    ]
+                },
+                {
+                    name: 'Biology',
+                    chapters: [
+                        { name: 'Chapter 1: Molecular Biology', size: '3.8 MB' },
+                        { name: 'Chapter 2: Immunology', size: '3.6 MB' },
+                        { name: 'Chapter 3: Microbiology', size: '3.4 MB' },
+                        { name: 'Chapter 4: Plant Physiology', size: '3.5 MB' }
+                    ]
+                }
+            ]
+        },
+        {
+            name: 'BCA',
+            icon: 'fa-code',
+            color: '#f59e0b',
+            subjects: [
+                {
+                    name: 'Programming Languages',
+                    chapters: [
+                        { name: 'Chapter 1: C Basics', size: '2.9 MB' },
+                        { name: 'Chapter 2: C++ Advanced', size: '3.5 MB' },
+                        { name: 'Chapter 3: Java Fundamentals', size: '3.8 MB' },
+                        { name: 'Chapter 4: Python Essentials', size: '3.2 MB' }
+                    ]
+                },
+                {
+                    name: 'Web Technologies',
+                    chapters: [
+                        { name: 'Chapter 1: Frontend Development', size: '3.4 MB' },
+                        { name: 'Chapter 2: Backend Development', size: '3.7 MB' },
+                        { name: 'Chapter 3: Cloud Computing', size: '3.3 MB' }
+                    ]
+                },
+                {
+                    name: 'Database Systems',
+                    chapters: [
+                        { name: 'Chapter 1: Relational Databases', size: '3.1 MB' },
+                        { name: 'Chapter 2: NoSQL Databases', size: '2.9 MB' },
+                        { name: 'Chapter 3: Database Security', size: '3.2 MB' }
+                    ]
+                },
+                {
+                    name: 'Software Engineering',
+                    chapters: [
+                        { name: 'Chapter 1: SDLC Models', size: '3.0 MB' },
+                        { name: 'Chapter 2: Design Patterns', size: '3.4 MB' },
+                        { name: 'Chapter 3: Project Management', size: '2.8 MB' }
+                    ]
+                }
+            ]
+        }
+    ]
+};
+
+// Initialize PDF Hierarchy
+document.addEventListener('DOMContentLoaded', function() {
+    renderPDFHierarchy();
+});
+
+function renderPDFHierarchy() {
+    const hierarchyContainer = document.getElementById('pdfHierarchy');
+    if (!hierarchyContainer) return;
+    
+    hierarchyContainer.innerHTML = '';
+    
+    pdfHierarchyData.streams.forEach((stream, streamIdx) => {
+        const streamElement = document.createElement('div');
+        streamElement.className = 'stream-item';
+        
+        streamElement.innerHTML = `
+            <div class="stream-header" onclick="toggleStreamSubjects(this)" style="border-left: 4px solid ${stream.color};">
+                <span>
+                    <i class="fas ${stream.icon}" style="color: ${stream.color}; margin-right: 0.75rem;"></i> 
+                    <strong style="font-size: 1.1rem;">${stream.name}</strong>
+                </span>
+                <span class="stream-toggle"><i class="fas fa-chevron-right"></i></span>
+            </div>
+            <div class="subject-list" onclick="event.stopPropagation()">
+                ${stream.subjects.map((subject, subIdx) => `
+                    <div class="subject-item">
+                        <div class="subject-header" onclick="toggleSubjectChapters(this)" style="border-left: 3px solid ${stream.color};">
+                            <span><i class="fas fa-book" style="color: ${stream.color}; margin-right: 0.5rem;"></i> ${subject.name}</span>
+                            <span class="subject-toggle"><i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="pdf-list" onclick="event.stopPropagation()">
+                            ${subject.chapters.map((chapter, chapIdx) => `
+                                <div class="pdf-item" onclick="selectPDF('${stream.name}', '${subject.name}', '${chapter.name}', '${chapter.size}')" style="border-left-color: ${stream.color};">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>${chapter.name}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        
+        hierarchyContainer.appendChild(streamElement);
+    });
+}
+
+function toggleStreamSubjects(element) {
+    const subjectList = element.nextElementSibling;
+    const toggle = element.querySelector('.stream-toggle');
+    
+    subjectList.classList.toggle('active');
+    toggle.classList.toggle('active');
+}
+
+function toggleSubjectChapters(element) {
+    const pdfList = element.nextElementSibling;
+    const toggle = element.querySelector('.subject-toggle');
+    
+    pdfList.classList.toggle('active');
+    toggle.classList.toggle('active');
+}
+
+function selectPDF(stream, subject, chapter, size) {
+    // Remove previous active state
+    document.querySelectorAll('.pdf-item.active').forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // Add active state to clicked item
+    event.currentTarget.classList.add('active');
+    
+    // Display PDF content
+    const viewerArea = document.getElementById('pdfViewerArea');
+    viewerArea.innerHTML = `
+        <div class="pdf-content active">
+            <div class="pdf-header">
+                <h2>${chapter}</h2>
+                <p style="color: var(--gray-600); margin: 0.5rem 0 0 0;"><i class="fas fa-tag" style="margin-right: 0.5rem;"></i>${subject} | ${stream}</p>
+            </div>
+            <div class="pdf-meta">
+                <div><i class="fas fa-file-pdf" style="color: var(--danger); margin-right: 0.5rem;"></i> PDF Document</div>
+                <div><i class="fas fa-database" style="color: var(--primary); margin-right: 0.5rem;"></i> ${size}</div>
+                <div><i class="fas fa-calendar-alt" style="color: var(--success); margin-right: 0.5rem;"></i> Last Updated: Today</div>
+            </div>
+            <div class="pdf-actions">
+                <button class="btn btn-secondary" onclick="viewPDFOnline('${chapter}')">
+                    <i class="fas fa-eye"></i> View Online
+                </button>
+                <button class="btn btn-secondary" onclick="sharePDF('${chapter}')">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--gray-200); color: var(--gray-600); font-size: 0.95rem; line-height: 1.8;">
+                <h4 style="color: var(--gray-900); margin-bottom: 1rem;"><i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>Document Information</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <p><strong>Stream:</strong> <span style="color: var(--primary);">${stream}</span></p>
+                        <p><strong>Subject:</strong> <span style="color: var(--primary);">${subject}</span></p>
+                    </div>
+                    <div>
+                        <p><strong>File Size:</strong> ${size}</p>
+                        <p><strong>Format:</strong> PDF</p>
+                    </div>
+                </div>
+                <p style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-100);"><i class="fas fa-lightbulb" style="color: var(--warning); margin-right: 0.5rem;"></i> Preview the document below before downloading!</p>
+            </div>
+
+            <!-- PDF Preview Section with Embedded Viewer -->
+            <div style="margin-top: 2.5rem; padding-top: 2.5rem; border-top: 2px solid var(--gray-200);">
+                <h4 style="color: var(--gray-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-book-reader" style="color: var(--primary);"></i> PDF Preview
+                </h4>
+                <div style="background: white; border-radius: 0.75rem; border: 2px solid var(--gray-200); overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <iframe 
+                        src="https://docs.google.com/gview?url=https://sample-pdf-url/sample.pdf&embedded=true" 
+                        style="width: 100%; height: 600px; border: none;"
+                        title="${chapter}">
+                    </iframe>
+                </div>
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: #fef3c7; border-radius: 0.75rem; border-left: 4px solid var(--warning);">
+                    <p style="color: var(--gray-900); margin: 0; font-weight: 500;">
+                        <i class="fas fa-download" style="color: var(--warning); margin-right: 0.5rem;"></i>
+                        Ready to download? Click the download button or use your browser's download option.
+                    </p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Scroll to viewer
+    viewerArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function downloadPDF(chapter, stream, subject) {
+    // Create a temporary link element
+    const link = document.createElement('a');
+    
+    // Generate filename
+    const filename = chapter.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf';
+    
+    // In a real app, replace this with actual PDF URL
+    // For now, we'll create a data URI or use a placeholder
+    const pdfURL = `/pdfs/${stream}/${subject}/${filename}`;
+    
+    // Set the href to the PDF URL
+    link.href = pdfURL;
+    link.download = filename;
+    
+    // Trigger download
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    // Show success message
+    showNotification(`✅ Downloading: ${chapter}\n📁 File: ${filename}`, 'success');
+    
+    console.log(`Download initiated for: ${filename}`);
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#10b981' : '#ef4444'};
+        color: white;
+        padding: 1.25rem 1.75rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        z-index: 10000;
+        font-weight: 500;
+        animation: slideIn 0.3s ease-out;
+        max-width: 350px;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    `;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+function viewPDFOnline(chapter) {
+    showNotification(`👁️ Opening ${chapter}\n\nThis would open an embedded PDF viewer in production.`, 'info');
+    console.log(`Opening PDF viewer for ${chapter}`);
+}
+
+function sharePDF(chapter) {
+    const shareText = `Check out this study material: ${chapter}`;
+    if (navigator.share) {
+        navigator.share({
+            title: 'Study Material',
+            text: shareText,
+            url: window.location.href
+        });
+    } else {
+        showNotification(`📤 Copy this to share:\n${chapter}`, 'success');
+    }
+}
+
+// ============================================
+// ADD CHAPTER FUNCTIONALITY
+// ============================================
+
+function openAddChapterForm(streamName, subjectName) {
+    const modal = document.createElement('div');
+    modal.id = 'addChapterModal';
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        animation: fadeIn 0.3s ease-out;
+    `;
+    
+    modal.innerHTML = `
+        <div style="background: white; border-radius: 0.75rem; padding: 2rem; max-width: 500px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: slideUp 0.3s ease-out;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gray-200);">
+                <h3 style="color: var(--gray-900); margin: 0; font-size: 1.25rem;">
+                    <i class="fas fa-plus-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Add New Chapter
+                </h3>
+                <button onclick="document.getElementById('addChapterModal').remove()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-400);">
+                    ✕
+                </button>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <p style="color: var(--primary); font-weight: 600; margin: 0 0 0.5rem 0;">
+                    <i class="fas fa-folder-open" style="margin-right: 0.5rem;"></i> ${streamName} > ${subjectName}
+                </p>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem;">Chapter Name</label>
+                <input id="chapterNameInput" type="text" placeholder="e.g., Chapter 1: Introduction" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--gray-200); border-radius: 0.5rem; font-size: 1rem; font-family: inherit; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <label style="display: block; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem;">File Size (e.g., 2.5 MB)</label>
+                <input id="chapterSizeInput" type="text" placeholder="e.g., 3.2 MB" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--gray-200); border-radius: 0.5rem; font-size: 1rem; font-family: inherit; box-sizing: border-box;">
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button onclick="addNewChapter('${streamName}', '${subjectName}')" style="flex: 1; padding: 0.75rem 1rem; background: var(--success); color: white; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; font-size: 1rem;">
+                    <i class="fas fa-check"></i> Add Chapter
+                </button>
+                <button onclick="document.getElementById('addChapterModal').remove()" style="flex: 1; padding: 0.75rem 1rem; background: var(--gray-200); color: var(--gray-900); border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; font-size: 1rem;">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Focus on chapter name input
+    setTimeout(() => document.getElementById('chapterNameInput').focus(), 100);
+    
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.getElementById('addChapterModal')) {
+            document.getElementById('addChapterModal').remove();
+        }
+    });
+}
+
+function addNewChapter(streamName, subjectName) {
+    const chapterName = document.getElementById('chapterNameInput').value.trim();
+    const chapterSize = document.getElementById('chapterSizeInput').value.trim();
+    
+    // Validation
+    if (!chapterName) {
+        showNotification('❌ Please enter chapter name', 'error');
+        return;
+    }
+    
+    if (!chapterSize) {
+        showNotification('❌ Please enter file size', 'error');
+        return;
+    }
+    
+    // Find and update the stream
+    const stream = pdfHierarchyData.streams.find(s => s.name === streamName);
+    if (!stream) {
+        showNotification('❌ Stream not found', 'error');
+        return;
+    }
+    
+    // Find and update the subject
+    const subject = stream.subjects.find(s => s.name === subjectName);
+    if (!subject) {
+        showNotification('❌ Subject not found', 'error');
+        return;
+    }
+    
+    // Add the new chapter
+    subject.chapters.push({ 
+        name: chapterName, 
+        size: chapterSize 
+    });
+    
+    // Re-render the hierarchy
+    renderPDFHierarchy();
+    
+    // Close the modal
+    const modal = document.getElementById('addChapterModal');
+    if (modal) modal.remove();
+    
+    // Show success message
+    showNotification(`✅ Chapter added!\n📚 ${chapterName}\n\n📁 Upload PDF to:\npdfs/${streamName}/${subjectName}/${chapterName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.pdf`, 'success');
+}
+
+// ============================================
+// HOW TO ADD NEW PDFS TO THE SYSTEM
+// ============================================
+/*
+EASY BUTTON METHOD:
+1. Click on any subject
+2. Look for "Add Chapter/PDF" green button at the bottom
+3. Enter chapter name and file size
+4. Click "Add Chapter"
+5. Upload your PDF to the folder path shown
+
+CODE METHOD (Line 5149):
+For manual code editing, see the previous instructions above.
+*/
+
+// 1. FIND THE STREAM YOU WANT TO ADD TO
+//    Look for one of these in pdfHierarchyData:
+//    - PCM
+//    - PCB
+//    - BCS
+//    - BSC
+//    - BCA
+
+// 2. FIND THE SUBJECT INSIDE THAT STREAM
+//    Example: Under PCM, find "Physics", "Chemistry", or "Mathematics"
+
+// 3. ADD A NEW CHAPTER OBJECT TO THE CHAPTERS ARRAY
+//    Format:
+//    { name: 'Chapter X: Topic Name', size: '2.5 MB' }
+
+// EXAMPLE - Adding a new chapter to PCM Physics:
+
+// BEFORE:
+// {
+//     name: 'Physics',
+//     chapters: [
+//         { name: 'Chapter 1: Motion & Forces', size: '2.4 MB' },
+//         { name: 'Chapter 2: Energy & Work', size: '3.1 MB' }
+//     ]
+// }
+
+// AFTER (Adding Chapter 6):
+// {
+//     name: 'Physics',
+//     chapters: [
+//         { name: 'Chapter 1: Motion & Forces', size: '2.4 MB' },
+//         { name: 'Chapter 2: Energy & Work', size: '3.1 MB' },
+//         { name: 'Chapter 3: Waves', size: '2.8 MB' },
+//         { name: 'Chapter 4: Electromagnetism', size: '3.3 MB' },
+//         { name: 'Chapter 5: Optics', size: '2.7 MB' },
+//         { name: 'Chapter 6: Modern Physics', size: '3.2 MB' }  // NEW CHAPTER
+//     ]
+// }
+
+// 4. ADD YOUR PDF FILE TO SERVER
+//    Upload your PDF to: /pdfs/[STREAM]/[SUBJECT]/[filename].pdf
+   
+//    Example paths:
+//    - /pdfs/PCM/Physics/chapter_6_modern_physics.pdf
+//    - /pdfs/BCS/Data Structures/chapter_3_trees_graphs.pdf
+//    - /pdfs/BSC/Biology/chapter_5_plant_physiology.pdf
+
+// 5. REFRESH THE PAGE
+//    The new chapter will appear in the sidebar automatically!
+
+// QUICK COPY-PASTE EXAMPLES:
+
+// Adding to PCM > Mathematics
+// { name: 'Chapter 6: Differential Equations', size: '3.1 MB' }
+
+// // Adding to PCB > Biology  
+// { name: 'Chapter 5: Plant Tissue Systems', size: '2.9 MB' }
+
+// // Adding to BCS > Algorithms
+// { name: 'Chapter 4: Graph Algorithms', size: '4.2 MB' }
+
+// // Adding to BSC > Chemistry
+// { name: 'Chapter 5: Solid State Chemistry', size: '3.4 MB' }
+
+// // Adding to BCA > Programming Languages
+// { name: 'Chapter 5: Advanced OOP Concepts', size: '3.9 MB' }
+
+// IMPORTANT NOTES:
+// - Always comma-separate items in the chapters array
+// - Use proper grammar in chapter names
+// - Include chapter number and topic
+// - File size should be realistic (2-4 MB typical)
+// - Keep file names lowercase with underscores
+
+
+    </script>
+</body>
+</html>
